@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paperlogy Webfont (noonnu CDN) */
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-4Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-7Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-9Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 추가 고가독성 한글 폰트들 */
+/* 1. Gmarket Sans (헤드라인 전용) */
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  font-weight: 700;
+}
+
+/* 2. RIDI Batang (리디바탕 - 전자책 독서 가독성 1위 명조) */
+@font-face {
+  font-family: 'RIDIBatang';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 3. Maru Buri (마루 부리 - 네이버 화면 최적화 명조) */
+@font-face {
+  font-family: 'MaruBuri';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10-21@1.0/MaruBuri.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 폰트 테마 클래스 */
+.font-theme-pretendard {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+  letter-spacing: -0.02em;
+}
+.font-theme-suit {
+  font-family: 'SUIT', sans-serif !important;
+  letter-spacing: -0.015em;
+}
+.font-theme-spoqa {
+  font-family: 'Spoqa Han Sans Neo', sans-serif !important;
+  letter-spacing: -0.01em;
+}
+.font-theme-ridi {
+  font-family: 'RIDIBatang', 'KoPubWorld Batang', serif !important;
+  letter-spacing: -0.01em;
+  line-height: 1.7;
+}
+.font-theme-maru {
+  font-family: 'MaruBuri', serif !important;
+  letter-spacing: -0.015em;
+}
+.font-theme-kopub {
+  font-family: 'KoPubWorld Batang', serif !important;
+  letter-spacing: -0.01em;
+}
+.font-theme-hybrid {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+  letter-spacing: -0.015em;
+}
+.font-theme-hybrid h1,
+.font-theme-hybrid h2,
+.font-theme-hybrid h3,
+.font-theme-hybrid h4,
+.font-theme-hybrid .font-title {
+  font-family: 'GmarketSans', 'Pretendard', sans-serif !important;
+  letter-spacing: -0.03em;
+}
+.font-theme-paperlogy {
+  font-family: 'Paperlogy', sans-serif !important;
+}
+
+:root {
+  --cream: #fffae7;
+  --band: #f6eed2;
+  --card: #ffffff;
+  --ink: #2f2d2d;
+  --sub: rgba(47, 45, 45, 0.72);
+  --red: #d02e2e;
+  --red-deep: #b32323;
+  --honey: #e0a951;
+  --honey-ink: #8a5a12;
+  --line: rgba(47, 45, 45, 0.12);
+}
+
+@layer base {
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Paperlogy', 'Pretendard Variable', -apple-system, sans-serif;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(208, 46, 46, 0.18);
+    color: var(--ink);
+  }
+
+  :is(a, button, input, textarea, summary):focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom Marker Hover Highlight Effect */
+.navlink-marker {
+  position: relative;
+  transition: color 0.16s ease;
+}
+.navlink-marker::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: -4px;
+  right: -4px;
+  height: 6px;
+  background-color: rgba(208, 46, 46, 0.2);
+  border-radius: 2px;
+  transform: rotate(-0.5deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+.navlink-marker:hover::after {
+  transform: rotate(-0.5deg) scaleX(1);
+}
+.navlink-marker.active::after {
+  background-color: var(--red);
+  height: 3px;
+  bottom: -4px;
+  transform: rotate(-0.5deg) scaleX(1);
+}
+
+/* Paper Card Utility */
+.paper-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(47, 45, 45, 0.12);
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(47, 45, 45, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.paper-card:hover {
+  border-color: rgba(47, 45, 45, 0.22);
+  box-shadow: 0 8px 24px rgba(47, 45, 45, 0.07);
+}
+
+/* Paper Badge */
+.badge-honey {
+  background-color: #fdf8ea;
+  color: #8a5a12;
+  border: 1px solid rgba(224, 169, 81, 0.4);
+}
+.badge-red {
+  background-color: #fdf2f2;
+  color: #d02e2e;
+  border: 1px solid rgba(208, 46, 46, 0.25);
+}
+
+/* A4 Print Optimization */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 18mm 15mm 20mm 15mm;
+  }
+
+  body {
+    background: white !important;
+    color: #111827 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.6 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-break-before-page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .report-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  a {
+    text-decoration: underline;
+    color: #111827;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f6eed2;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(47, 45, 45, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(47, 45, 45, 0.35);
+}

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수학탐구 보고서 웹앱 - 폰트 가독성 비교 & 인터랙티브 시안</title>
+
+<!-- 주요 한글 웹폰트 CDN 링크 일체 -->
+<!-- 1. Pretendard (모던 산세리프 최강자) -->
+<link rel="stylesheet" as="style" crossorigin href="https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<!-- 2. SUIT (인쇄/화면 겸용 초고가독성) -->
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
+<!-- 3. Spoqa Han Sans Neo (숫자/데이터/표 가독성 1위) -->
+<link href="//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css" rel="stylesheet" type="text/css">
+<!-- 4. KoPubWorld Batang (출판인회의 표준 학술/보고서 바탕체) -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/font-kopub@1.0/kopubworldbatang.css">
+<!-- 5. Noto Serif KR (구글 정규 명조체) -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+
+<style>
+  @font-face {
+    font-family: 'GmarketSans';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: 'GmarketSans';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-4Regular.woff2') format('woff2');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+    font-weight: 600;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-7Bold.woff2') format('woff2');
+    font-weight: 700;
+  }
+
+  :root {
+    --cream: #fffae7;
+    --ink: #2f2d2d;
+    --red: #d02e2e;
+    --honey: #e0a951;
+    --honey-ink: #8a5a12;
+    --card: #ffffff;
+    --line: rgba(47, 45, 45, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Pretendard', sans-serif;
+    padding: 30px 20px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(47,45,45,0.04);
+  }
+  .header-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(47,45,45,0.7);
+    margin-top: 8px;
+    max-width: 800px;
+  }
+
+  /* Problem Banner */
+  .alert-banner {
+    background: #fdf2f2;
+    border: 1px solid rgba(208,46,46,0.25);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .alert-icon {
+    font-size: 22px;
+  }
+  .alert-content h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--red);
+  }
+  .alert-content p {
+    font-size: 12.5px;
+    color: #444;
+    margin-top: 4px;
+  }
+
+  /* Grid of Specimen Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(47,45,45,0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(47,45,45,0.07);
+  }
+
+  .card.featured {
+    border: 2px solid var(--red);
+    box-shadow: 0 8px 24px rgba(208,46,46,0.08);
+  }
+
+  .card-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .font-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .font-desc-kr {
+    font-size: 11.5px;
+    color: #777;
+    margin-top: 4px;
+  }
+  .badge-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #fdf8ea;
+    color: var(--honey-ink);
+    border: 1px solid rgba(224,169,81,0.4);
+    white-space: nowrap;
+  }
+  .badge-tag.red {
+    background: #fdf2f2;
+    color: var(--red);
+    border-color: rgba(208,46,46,0.25);
+  }
+
+  /* Specimen Section */
+  .sample-box {
+    margin-bottom: 16px;
+  }
+  .sample-heading {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .sample-body {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #333;
+    margin-bottom: 12px;
+    word-break: keep-all;
+  }
+  .sample-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 12px;
+    background: #fffdf7;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .sample-table th, .sample-table td {
+    padding: 8px 10px;
+    border: 1px solid rgba(47,45,45,0.1);
+    text-align: left;
+  }
+  .sample-table th {
+    background: #fdf8ea;
+    font-weight: 700;
+    color: var(--honey-ink);
+  }
+
+  .sample-math {
+    background: #f6eed2;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    color: #222;
+  }
+
+  /* Font Footer Actions */
+  .card-footer {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .scores {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .score-item {
+    color: #555;
+  }
+  .score-item strong {
+    color: var(--red);
+  }
+  .btn-select {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-select:hover {
+    background: #f6eed2;
+    border-color: #888;
+  }
+  .btn-select.active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+
+  /* Interactive Live Tester Section */
+  .live-tester-card {
+    background: #fff;
+    border: 2px solid var(--honey);
+    border-radius: 24px;
+    padding: 32px;
+    margin-top: 40px;
+    box-shadow: 0 6px 24px rgba(224,169,81,0.1);
+  }
+  .tester-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tester-controls label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .tester-controls select, .tester-controls input {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fffdf7;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .preview-area {
+    padding: 24px;
+    border-radius: 16px;
+    background: #fffdf7;
+    border: 1px solid var(--line);
+  }
+
+  /* Font Family Definitions */
+  .font-pretendard { font-family: 'Pretendard', sans-serif !important; }
+  .font-suit { font-family: 'SUIT', sans-serif !important; }
+  .font-spoqa { font-family: 'Spoqa Han Sans Neo', sans-serif !important; }
+  .font-kopub { font-family: 'KoPubWorld Batang', serif !important; }
+  .font-notoserif { font-family: 'Noto Serif KR', serif !important; }
+  .font-paperlogy { font-family: 'Paperlogy', sans-serif !important; }
+  .font-gmarket { font-family: 'GmarketSans', sans-serif !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header-card">
+    <div class="header-title">
+      <span>📐 비아고등학교 탐구보고서 웹앱: 폰트 타이포그래피 가독성 시안</span>
+      <span style="font-size: 11px; background: #e0a951; color: #fff; padding: 3px 10px; border-radius: 999px;">가독성 개선 가이드</span>
+    </div>
+    <p class="header-sub">
+      현재 적용된 <strong>페이퍼로지(Paperlogy)</strong>는 디자인적 개성은 있으나, <strong>14px 이하 본문, 복잡한 수식, 대조표에서 획이 뭉쳐 눈의 피로도를 유발</strong>합니다. 
+      웹 애플리케이션 및 A4 인쇄 환경에서 바로 교체 활용 가능한 고가독성 폰트 6종을 비교하여 제공합니다.
+    </p>
+  </div>
+
+  <!-- Diagnostic Alert -->
+  <div class="alert-banner">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-content">
+      <h4>현재 가독성 저하의 원인 분석 (UX/UI 디자인 관점)</h4>
+      <p>
+        1. <strong>자폭(Character Width) 협소:</strong> 페이퍼로지는 제목용으로 기획되어 글자 간격이 좁고 속공간이 작아 긴 문장을 읽을 때 줄바꿈 호흡이 답답해집니다.<br>
+        2. <strong>세부 획 뭉침:</strong> 영문 소문자와 수학 첨자(x², v_i) 및 한글 받침(ㄳ, ㄻ, ㄺ)이 작은 폰트 크기에서 흐릿하게 뭉개집니다.<br>
+        3. <strong>해결책:</strong> <strong>Pretendard(프리텐다드)</strong>를 본문 표준으로 채택하거나, <strong>[제목: 지마켓/페이퍼로지 Bold + 본문: 프리텐다드]</strong> 하이브리드로 구성하는 것이 가장 이상적입니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- Font Grid Specimen -->
+  <div class="grid">
+
+    <!-- 1. Pretendard (추천 1순위) -->
+    <div class="card featured">
+      <div>
+        <div class="card-header">
+          <div>
+            <div class="font-name">1. Pretendard (프리텐다드)</div>
+            <div class="font-desc-kr">현대 한국 웹/앱 서비스의 절대 표준 (토스, 네이버, 국정포털)</div>
+          </div>
+          <span class="badge-tag red">★ 1순위 추천</span>
+        </div>
+        <div class="sample-box font-pretendard">
+          <div class="sample-heading">[D01] 다익스트라 알고리즘과 비음수 가중치 제약</div>
+          <div class="sample-body">
+            다익스트라 알고리즘은 하나의 시작 정점으로부터 다른 모든 정점까지의 최단 거리를 탐욕적(Greedy) 방식으로 결정합니다. 
+            음수 가중치 간선이 존재할 경우 이미 방문 완료 처리된 정점의 최단 거리가 뒤늦게 갱신되어 최적 부분 구조(Optimal Substructure)가 붕괴됩니다.
+          </div>
+          <table class="sample-table">
+            <thead>
+              <tr><th>구분</th><th>계산값 d(v)</th><th>확정 여부</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>정점 A</td><td>0 (시작점)</td><td>방문 확정</td><td>기준치</td></tr>
+              <tr><td>정점 B</td><td>min(∞, 0 + 4) = 4</td><td>대기열 갱신</td><td>간선 가중치 w=4</td></tr>
+            </tbody>
+          </table>
+          <div class="sample-math">
+            수식 렌더링: d(v) = min(d(v), d(u) + w(u,v)),  O((|V| + |E|) \log |V|)
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="scores">
+          <span class="score-item">본문 가독성: <strong>10/10</strong></span>
+          <span class="score-item">수식/표 정돈: <strong>10/10</strong></span>
+        </div>
+        <button class="btn-select active" onclick="applyFontToLive('Pretendard')">이 폰트 테스트</button>
+      </div>
+    </div>
+
+    <!-- 2. SUIT (수트) -->
+    <div class="card">
+      <div>
+        <div class="card-header">
+          <div>
+            <div class="font-name">2. SUIT (수트)</div>
+            <div class="font-desc-kr">인쇄 문서와 모바일 화면 모두에 최적화된 기하학적 고딕</div>
+          </div>
+          <span class="badge-tag">인쇄·화면 겸용</span>
+        </div>
+        <div class="sample-box font-suit">
+          <div class="sample-heading">[K01] 크루스칼 알고리즘과 사이클 판별 Union-Find</div>
+          <div class="sample-body">
+            최소 신장 트리(MST)를 구축할 때 모든 간선을 가중치 오름차순으로 정렬한 뒤, 
+            서로소 집합(Disjoint-Set) 알고리즘을 활용해 사이클 형성 여부를 아커만 역함수 O(α(V))의 사실상 상수 시간에 판별합니다.
+          </div>
+          <table class="sample-table">
+            <thead>
+              <tr><th>단계</th><th>선택 간선</th><th>가중치</th><th>사이클 검사</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Step 1</td><td>(A, B)</td><td>2</td><td>Root(A)≠Root(B) 채택</td></tr>
+              <tr><td>Step 2</td><td>(B, C)</td><td>3</td><td>채택 완료</td></tr>
+            </tbody>
+          </table>
+          <div class="sample-math">
+            수식 렌더링: \sum_{e \in T} w(e) \le \sum_{e \in T'} w(e'),  |E| = |V| - 1
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="scores">
+          <span class="score-item">본문 가독성: <strong>9.5/10</strong></span>
+          <span class="score-item">수식/표 정돈: <strong>9.5/10</strong></span>
+        </div>
+        <button class="btn-select" onclick="applyFontToLive('SUIT')">이 폰트 테스트</button>
+      </div>
+    </div>
+
+    <!-- 3. Spoqa Han Sans Neo (스포카 한 산스) -->
+    <div class="card">
+      <div>
+        <div class="card-header">
+          <div>
+            <div class="font-name">3. Spoqa Han Sans Neo</div>
+            <div class="font-desc-kr">숫자, 표, 데이터 계산 검증에 최적화된 핀테크 서체</div>
+          </div>
+          <span class="badge-tag">데이터/표 1위</span>
+        </div>
+        <div class="sample-box font-spoqa">
+          <div class="sample-heading">[O01] 종이접기를 활용한 삼차방정식 실근 작도</div>
+          <div class="sample-body">
+            눈금 없는 자와 컴퍼스로는 각의 삼등분이 불가능(갈루아 이론)하지만, 
+            후지타-하토리 공리 6번(동시 접기)을 활용하면 실계수 삼차방정식 m³ + qm + p = 0의 실근을 완전히 작도할 수 있습니다.
+          </div>
+          <table class="sample-table">
+            <thead>
+              <tr><th>방정식 형태</th><th>판별식 Δ</th><th>실근 개수</th><th>접기 횟수</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>m³ - 3m + 1 = 0</td><td>Δ > 0</td><td>서로 다른 3실근</td><td>3가지 동시 접기선</td></tr>
+              <tr><td>m³ + 2m - 4 = 0</td><td>Δ < 0</td><td>1개 실근, 2허근</td><td>1가지 유일 접기선</td></tr>
+            </tbody>
+          </table>
+          <div class="sample-math">
+            수식 렌더링: x = t - \frac{b}{3a}, \quad m^3 + qm + p = 0
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="scores">
+          <span class="score-item">본문 가독성: <strong>9.0/10</strong></span>
+          <span class="score-item">수식/표 정돈: <strong>10/10</strong></span>
+        </div>
+        <button class="btn-select" onclick="applyFontToLive('Spoqa Han Sans Neo')">이 폰트 테스트</button>
+      </div>
+    </div>
+
+    <!-- 4. KoPubWorld Batang (코펍바탕) -->
+    <div class="card">
+      <div>
+        <div class="card-header">
+          <div>
+            <div class="font-name">4. KoPubWorld Batang (코펍바탕)</div>
+            <div class="font-desc-kr">한국출판인회의 표준 전자책/학술 보고서 바탕체</div>
+          </div>
+          <span class="badge-tag">학술 보고서 인쇄</span>
+        </div>
+        <div class="sample-box font-kopub">
+          <div class="sample-heading">[T01] 매듭이론의 불변량과 라이데마이스터 변형</div>
+          <div class="sample-body">
+            수학적 매듭은 3차원 유클리드 공간에 묻힌 단순 닫힌 곡선(Closed loop)입니다. 
+            두 매듭의 동치 여부는 라이데마이스터 3가지 기본 변형(I, II, III)과 삼색칠 가능성(Tricolorability) 불변량을 통해 엄밀히 증명됩니다.
+          </div>
+          <table class="sample-table">
+            <thead>
+              <tr><th>매듭 종류</th><th>교차수</th><th>삼색칠 가능 여부</th><th>불변량 판정</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>자명 매듭(Unknot)</td><td>0</td><td>불가능</td><td>기준 매듭</td></tr>
+              <tr><td>세잎 매듭(Trefoil)</td><td>3</td><td>가능</td><td>비자명 매듭 확정</td></tr>
+            </tbody>
+          </table>
+          <div class="sample-math">
+            수식 렌더링: a + b + c \equiv 0 \pmod{3}, \quad J(K) \in \mathbb{Z}[t^{1/2}, t^{-1/2}]
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="scores">
+          <span class="score-item">본문 가독성: <strong>8.8/10</strong></span>
+          <span class="score-item">A4 출력 품격: <strong>10/10</strong></span>
+        </div>
+        <button class="btn-select" onclick="applyFontToLive('KoPubWorld Batang')">이 폰트 테스트</button>
+      </div>
+    </div>
+
+    <!-- 5. Paperlogy (현재 서체 - 비교용) -->
+    <div class="card" style="opacity: 0.85; border: 1px dashed rgba(47,45,45,0.4);">
+      <div>
+        <div class="card-header">
+          <div>
+            <div class="font-name">5. Paperlogy (현재 적용 중)</div>
+            <div class="font-desc-kr">종이 질감 감성은 좋으나 작은 글자에서 획이 뭉치는 문제</div>
+          </div>
+          <span class="badge-tag" style="background:#fce8e6; color:#c5221f;">현재 상태: 가독성 저하</span>
+        </div>
+        <div class="sample-box font-paperlogy">
+          <div class="sample-heading">[G01] 그래프 채색과 탐욕 알고리즘의 상계 분석</div>
+          <div class="sample-body">
+            평면그래프의 4색 정리는 컴퓨터 증명으로 확인되었으나, 정점 차수의 최댓값 Δ에 대해 
+            브룩스 정리에 따라 완전그래프나 홀수 사이클이 아닌 경우 Δ색 이하로 채색 가능함을 학생이 직접 귀납법으로 확인합니다.
+          </div>
+          <table class="sample-table">
+            <thead>
+              <tr><th>정점 ID</th><th>차수 deg(v)</th><th>할당 색상</th><th>충돌 여부</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>v1</td><td>4</td><td>Color 1</td><td>정상</td></tr>
+              <tr><td>v2</td><td>3</td><td>Color 2</td><td>정상</td></tr>
+            </tbody>
+          </table>
+          <div class="sample-math">
+            수식 렌더링: \chi(G) \le \Delta(G) + 1, \quad P(G, k) = k(k-1)^{n-1}
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="scores">
+          <span class="score-item">본문 가독성: <strong style="color:#c5221f;">6.5/10</strong></span>
+          <span class="score-item">제목 개성: <strong>8.5/10</strong></span>
+        </div>
+        <button class="btn-select" onclick="applyFontToLive('Paperlogy')">이 폰트 테스트</button>
+      </div>
+    </div>
+
+    <!-- 6. 하이브리드 조합 (수석 디자이너 추천) -->
+    <div class="card" style="border: 2px solid var(--honey-ink); background: #fffdfa;">
+      <div>
+        <div class="card-header">
+          <div>
+            <div class="font-name">6. 하이브리드 (제목 개성 + 본문 프리텐다드)</div>
+            <div class="font-desc-kr">제목은 에디토리얼 감성 유지, 본문과 표는 초고가독성 프리텐다드로 분리</div>
+          </div>
+          <span class="badge-tag" style="background:#fdf8ea; color:#8a5a12;">★ 프로덕션 최적화</span>
+        </div>
+        <div class="sample-box">
+          <div class="sample-heading font-gmarket" style="color:var(--red);">
+            [추천 조합] 동아리 수학 탐구 멘토 & A4 보고서
+          </div>
+          <div class="sample-body font-pretendard">
+            웹 브라우저 화면 탐색(필터, 모달, 대시보드) 및 A4 보고서 에디터에서는 <strong>프리텐다드(Pretendard)</strong>로 눈의 피로를 완전히 해소하고, 
+            로고 및 대제목에는 <strong>지마켓산스 또는 페이퍼로지 Bold</strong>를 포인트로 사용하여 아이덴티티를 유지합니다.
+          </div>
+          <table class="sample-table font-pretendard">
+            <thead>
+              <tr><th>영역</th><th>추천 폰트</th><th>효과</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>앱 본문 & 보고서 내용</td><td>Pretendard (400, 600)</td><td>가독성 100% 확보, 피로도 제로</td></tr>
+              <tr><td>손메모 코멘트</td><td>Nanum Pen Script</td><td>친근한 튜터 손글씨 감성 유지</td></tr>
+            </tbody>
+          </table>
+          <div class="sample-math font-pretendard">
+            CSS 토큰: font-paper: 'Pretendard', sans-serif; font-title: 'GmarketSans';
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="scores">
+          <span class="score-item">시각적 완성도: <strong>10/10</strong></span>
+          <span class="score-item">장시간 피로도: <strong>최저</strong></span>
+        </div>
+        <button class="btn-select" onclick="applyHybridToLive()">하이브리드 테스트</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Live Tester -->
+  <div class="live-tester-card">
+    <h3 style="font-size: 18px; font-weight: 900; margin-bottom: 6px;">
+      🔬 실시간 인터랙티브 가독성 실험실
+    </h3>
+    <p style="font-size: 13px; color: #666; margin-bottom: 20px;">
+      아래 컨트롤러에서 폰트, 크기, 자간을 직접 조절하며 실제 비아고 보고서 본문이 어떻게 보이는지 확인해보세요.
+    </p>
+
+    <div class="tester-controls">
+      <div>
+        <label>폰트 선택: </label>
+        <select id="fontSelect" onchange="updateLivePreview()">
+          <option value="Pretendard" selected>Pretendard (추천 1위)</option>
+          <option value="SUIT">SUIT (추천 2위)</option>
+          <option value="Spoqa Han Sans Neo">Spoqa Han Sans Neo (표/숫자)</option>
+          <option value="KoPubWorld Batang">KoPubWorld Batang (학술 명조)</option>
+          <option value="Noto Serif KR">Noto Serif KR (본명조)</option>
+          <option value="Paperlogy">Paperlogy (현재 서체)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>글자 크기: </label>
+        <select id="sizeSelect" onchange="updateLivePreview()">
+          <option value="12px">12px (작은 안내/캡션)</option>
+          <option value="13.5px" selected>13.5px (웹앱 표준 본문)</option>
+          <option value="15px">15px (A4 보고서 권장 본문)</option>
+          <option value="18px">18px (소제목)</option>
+          <option value="22px">22px (대제목)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>자간(Letter Spacing): </label>
+        <select id="letterSpacingSelect" onchange="updateLivePreview()">
+          <option value="-0.03em">-0.03em (한국어 가독성 황금비율)</option>
+          <option value="-0.01em" selected>-0.01em (표준)</option>
+          <option value="0px">0px (기본값)</option>
+          <option value="0.02em">+0.02em (넓게)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>행간(Line Height): </label>
+        <select id="lineHeightSelect" onchange="updateLivePreview()">
+          <option value="1.5">1.5배 (콤팩트)</option>
+          <option value="1.65" selected>1.65배 (가장 편안한 독서)</option>
+          <option value="1.8">1.8배 (학술 논문 여유형)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="livePreviewArea" class="preview-area font-pretendard">
+      <h2 id="liveTitle" style="font-size: 22px; font-weight: 800; margin-bottom: 12px; color: #2f2d2d;">
+        [D01] 비아고등학교 동아리 다익스트라 최단 경로 탐구보고서
+      </h2>
+      <p id="liveText" style="font-size: 13.5px; line-height: 1.65; letter-spacing: -0.01em; color: #333; margin-bottom: 16px;">
+        우리는 비아고등학교 본관에서 과학실, 컴퓨터실, 도서관까지 이동하는 네트워크 경로를 조사하였습니다. 
+        실제 이동 시간과 수학적 거리 간의 차이를 분석하기 위해 다익스트라 알고리즘을 적용하고, 
+        중간에 계단 이동이나 엘리베이터 혼잡으로 인한 지연 가중치 w(e)를 단계별 갱신표에 대입하여 손계산으로 검증하였습니다.
+      </p>
+      <div style="background: #fff; border: 1px solid rgba(47,45,45,0.12); padding: 14px; border-radius: 10px; font-size: 12.5px;">
+        <strong>수학적 불변량 검산:</strong> d(v) = min(d(v), d(u) + w(u,v)), \quad \forall e=(u,v) \in E
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function updateLivePreview() {
+    const font = document.getElementById('fontSelect').value;
+    const size = document.getElementById('sizeSelect').value;
+    const spacing = document.getElementById('letterSpacingSelect').value;
+    const line = document.getElementById('lineHeightSelect').value;
+
+    const preview = document.getElementById('livePreviewArea');
+    const liveText = document.getElementById('liveText');
+    const liveTitle = document.getElementById('liveTitle');
+
+    preview.style.fontFamily = `"${font}", sans-serif`;
+    liveText.style.fontSize = size;
+    liveText.style.letterSpacing = spacing;
+    liveText.style.lineHeight = line;
+    liveTitle.style.letterSpacing = spacing;
+  }
+
+  function applyFontToLive(fontName) {
+    document.getElementById('fontSelect').value = fontName;
+    updateLivePreview();
+    document.getElementById('livePreviewArea').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function applyHybridToLive() {
+    document.getElementById('fontSelect').value = 'Pretendard';
+    updateLivePreview();
+    const liveTitle = document.getElementById('liveTitle');
+    liveTitle.style.fontFamily = '"GmarketSans", sans-serif';
+    document.getElementById('livePreviewArea').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

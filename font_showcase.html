@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1600, initial-scale=1.0">
+<title>비아고 수학탐구 멘토 - 추천 폰트 타이포그래피 시안 비교표</title>
+<!-- Webfonts CDN -->
+<link rel="stylesheet" as="style" crossorigin href="https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
+<link href='//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css' rel='stylesheet' type='text/css'>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/font-kopub@1.0/kopubworldbatang.css">
+<style>
+  @font-face {
+    font-family: 'GmarketSans';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: 'GmarketSans';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+    font-weight: 600;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-1@1.0/Paperlogy-7Bold.woff2') format('woff2');
+    font-weight: 700;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #f4ede1;
+    color: #2b2826;
+    font-family: 'Pretendard', sans-serif;
+    padding: 40px;
+    width: 1600px;
+  }
+
+  .header {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 40px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(47,45,45,0.12);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #2b2826;
+    letter-spacing: -0.5px;
+  }
+  .header p {
+    font-size: 14px;
+    color: #7a736c;
+    margin-top: 6px;
+  }
+  .tag {
+    background: #fdf2f2;
+    color: #d02e2e;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(208,46,46,0.2);
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid rgba(47,45,45,0.12);
+    padding: 28px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card.recommended {
+    border: 2px solid #d02e2e;
+    box-shadow: 0 8px 28px rgba(208,46,46,0.12);
+  }
+  .card.recommended::before {
+    content: "★ 1순위 추천 (최상급 가독성 & 모던 UI)";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    background: #d02e2e;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 12px;
+    letter-spacing: -0.2px;
+  }
+
+  .font-meta {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .font-title {
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .font-category {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: #f6eed2;
+    color: #8a5a12;
+  }
+  .font-desc {
+    font-size: 12px;
+    color: #7a736c;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .specimen-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1a1918;
+    line-height: 1.35;
+  }
+  .specimen-body {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #3d3a37;
+    margin-bottom: 16px;
+    word-break: keep-all;
+  }
+  .specimen-math {
+    background: #fdfaf3;
+    border: 1px solid rgba(47,45,45,0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #1f2937;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    margin-bottom: 16px;
+  }
+
+  .font-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #f4ede1;
+    color: #554e48;
+  }
+  .badge.pro {
+    background: #e6f4ea;
+    color: #137333;
+  }
+
+  /* Specific Font Styles */
+  .font-pretendard { font-family: 'Pretendard', sans-serif; }
+  .font-suit { font-family: 'SUIT', sans-serif; }
+  .font-spoqa { font-family: 'Spoqa Han Sans Neo', sans-serif; }
+  .font-notosans { font-family: 'Noto Sans KR', sans-serif; }
+  .font-kopub { font-family: 'KoPubWorld Batang', serif; }
+  .font-notoserif { font-family: 'Noto Serif KR', serif; }
+  .font-paperlogy { font-family: 'Paperlogy', sans-serif; }
+  .font-hybrid-title { font-family: 'GmarketSans', sans-serif; }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <span class="tag">비아고등학교 수학동아리 탐구보고서 웹앱 타이포그래피 리뉴얼</span>
+      <h1>웹 폰트 가독성 & 조판 스타일 비교 시안</h1>
+      <p>실제 탐구보고서 및 대시보드 환경에 즉시 적용 가능한 6가지 핵심 웹 폰트의 한글/영문/숫자/수식 가독성을 평가합니다.</p>
+    </div>
+    <div style="text-align: right;">
+      <div style="font-size: 12px; color: #8a5a12; font-weight: 800; background: #fdf8ea; padding: 8px 16px; border-radius: 12px; border: 1px solid #e0a951;">
+        현재 문제점 분석<br>
+        <span style="font-size: 11px; font-weight: 500; color: #555;">페이퍼로지는 14px 이하 본문/표에서 획이 뭉침</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1. Pretendard (1순위 추천) -->
+    <div class="card recommended">
+      <div class="font-meta">
+        <div class="font-title">
+          <span>1. Pretendard (프리텐다드)</span>
+          <span class="font-category" style="background:#e6f4ea; color:#137333;">★ 최상급 가독성</span>
+        </div>
+        <div class="font-desc">토스, 애플 코리아, 국정 과제 등 모던 웹 UI의 사실상 표준. 작은 글씨에서도 획의 뭉침이 전혀 없음.</div>
+      </div>
+      <div class="font-pretendard">
+        <h3 class="specimen-title">[D01] 다익스트라 알고리즘과 비음수 가중치 제약</h3>
+        <p class="specimen-body">
+          다익스트라 알고리즘은 하나의 시작 정점으로부터 다른 모든 정점까지의 최단 거리를 탐욕적(Greedy) 방식으로 결정합니다. 
+          음수 가중치 간선이 존재할 경우 이미 확정된 정점의 최단 거리가 갱신될 수 있어 알고리즘의 정당성이 붕괴됩니다.
+        </p>
+        <div class="specimen-math">
+          검증 공식: d(v) = min(d(v), d(u) + w(u, v)), ∀w ≥ 0 (시간복잡도: O((V+E)logV))
+        </div>
+      </div>
+      <div class="font-badges">
+        <span class="badge pro">가독성 10/10</span>
+        <span class="badge pro">화면 판독력 최상</span>
+        <span class="badge pro">9가지 웨이트 완벽 지원</span>
+      </div>
+    </div>
+
+    <!-- 2. SUIT (수트) -->
+    <div class="card">
+      <div class="font-meta">
+        <div class="font-title">
+          <span>2. SUIT (수트)</span>
+          <span class="font-category">현대적 산세리프</span>
+        </div>
+        <div class="font-desc">본문과 인쇄에 최적화된 서체. 글자 속공간이 넓어 작은 A4 인쇄물에서도 획 분별력이 매우 뛰어남.</div>
+      </div>
+      <div class="font-suit">
+        <h3 class="specimen-title">[K01] 크루스칼 알고리즘과 사이클 판별 Union-Find</h3>
+        <p class="specimen-body">
+          최소 신장 트리(MST)를 구축할 때 간선을 가중치 오름차순으로 정렬한 뒤, 
+          서로소 집합(Disjoint-Set) 자료구조를 활용해 사이클 형성 여부를 O(α(V))의 사실상 상수 시간에 판별합니다.
+        </p>
+        <div class="specimen-math">
+          검증 공식: Find(x) = (parent[x] == x ? x : Find(parent[x])), 간선수 |E| = |V| - 1
+        </div>
+      </div>
+      <div class="font-badges">
+        <span class="badge pro">가독성 9.5/10</span>
+        <span class="badge">모던·심플</span>
+        <span class="badge">인쇄·화면 겸용 우수</span>
+      </div>
+    </div>
+
+    <!-- 3. Spoqa Han Sans Neo (스포카 한 산스) -->
+    <div class="card">
+      <div class="font-meta">
+        <div class="font-title">
+          <span>3. Spoqa Han Sans Neo</span>
+          <span class="font-category">데이터·표 특화</span>
+        </div>
+        <div class="font-desc">토스와 배민, 카카오페이 등 금융/데이터 서비스에서 채택한 폰트. 숫자와 기호 정렬이 특히 깔끔함.</div>
+      </div>
+      <div class="font-spoqa">
+        <h3 class="specimen-title">[O01] 종이접기를 활용한 삼차방정식 실근 작도</h3>
+        <p class="specimen-body">
+          눈금 없는 자와 컴퍼스로는 각의 삼등분이나 삼차방정식 작도가 불가능(갈루아 이론)하지만, 
+          후지타-하토리 공리 6번(동시 접기)을 사용하면 실계수 삼차식 m³ + qm + p = 0의 실근을 완전히 작도할 수 있습니다.
+        </p>
+        <div class="specimen-math">
+          접선 기울기: m³ + qm + p = 0, 치환 공식: x = t - b/(3a), 판별식 Δ > 0
+        </div>
+      </div>
+      <div class="font-badges">
+        <span class="badge pro">숫자 가독성 1위</span>
+        <span class="badge">데이터 대조표 최적화</span>
+        <span class="badge">단정한 기하학적 형태</span>
+      </div>
+    </div>
+
+    <!-- 4. KoPubWorld Batang (코펍월드 바탕) -->
+    <div class="card">
+      <div class="font-meta">
+        <div class="font-title">
+          <span>4. KoPubWorld Batang (코펍바탕)</span>
+          <span class="font-category" style="background:#fdf2f2; color:#d02e2e;">학술·보고서 명조</span>
+        </div>
+        <div class="font-desc">한국출판인회의 표준 서체. 논문, 전자책, 국책 연구보고서 전용 서체로 긴 글을 읽을 때 피로도가 가장 적음.</div>
+      </div>
+      <div class="font-kopub">
+        <h3 class="specimen-title">[T01] 매듭이론의 불변량과 라이데마이스터 변형</h3>
+        <p class="specimen-body">
+          수학적 매듭은 3차원 유클리드 공간에 묻힌 단순 닫힌 곡선입니다. 
+          두 매듭의 동치 여부는 라이데마이스터 3가지 기본 변형(I, II, III)과 삼색칠 가능성(Tricolorability) 불변량을 통해 엄밀히 증명됩니다.
+        </p>
+        <div class="specimen-math">
+          불변량 조건: a + b + c ≡ 0 (mod 3), 3색 칠하기 성공 여부로 자명매듭 판정 보조
+        </div>
+      </div>
+      <div class="font-badges">
+        <span class="badge pro">A4 인쇄 질감 최고</span>
+        <span class="badge">학술적 권위감 부여</span>
+        <span class="badge">장문 독서 피로도 최저</span>
+      </div>
+    </div>
+
+    <!-- 5. Paperlogy (현재 적용 중인 폰트) -->
+    <div class="card" style="opacity: 0.85; border: 1px dashed rgba(47,45,45,0.3);">
+      <div class="font-meta">
+        <div class="font-title">
+          <span>5. Paperlogy (현재 폰트)</span>
+          <span class="font-category" style="background:#fce8e6; color:#c5221f;">현재 상태: 가독성 저하</span>
+        </div>
+        <div class="font-desc">동글동글하고 아기자기한 종이 질감 느낌은 좋으나, 자폭이 좁고 획 대비가 적어 13px 이하 작은 글씨에서 식별력이 낮음.</div>
+      </div>
+      <div class="font-paperlogy">
+        <h3 class="specimen-title">[G01] 그래프 채색과 탐욕 알고리즘의 상계 분석</h3>
+        <p class="specimen-body">
+          평면그래프의 4색 정리는 컴퓨터 증명으로 확인되었으나, 정점 차수의 최댓값 Δ에 대해 
+          브룩스 정리에 따라 완전그래프나 홀수 사이클이 아닌 경우 Δ색 이하로 채색 가능함을 학생이 직접 귀납법으로 확인합니다.
+        </p>
+        <div class="specimen-math">
+          채색수: χ(G) ≤ Δ(G) + 1, 정점 차수 정렬 후 탐욕적 배정 시 반례 발생
+        </div>
+      </div>
+      <div class="font-badges">
+        <span class="badge" style="background:#fce8e6; color:#c5221f;">가독성 6.5/10</span>
+        <span class="badge">제목 디자인엔 예쁨</span>
+        <span class="badge">본문/표 판독 불편</span>
+      </div>
+    </div>
+
+    <!-- 6. 하이브리드 조합 (가장 추천하는 프로덕션 솔루션) -->
+    <div class="card" style="border: 2px solid #8a5a12; background: #fffdf9;">
+      <div class="font-meta">
+        <div class="font-title">
+          <span>6. [하이브리드] 제목 산세리프 + 본문 프리텐다드</span>
+          <span class="font-category" style="background:#fdf8ea; color:#8a5a12;">★ 수석 디자이너 강력 추천</span>
+        </div>
+        <div class="font-desc">헤더/타이틀은 개성 있고 또렷한 굵은 서체로 시선 집중 + 본문/표/코드/수식은 프리텐다드로 압도적 가독성 보장.</div>
+      </div>
+      <div>
+        <h3 class="specimen-title font-hybrid-title" style="letter-spacing:-0.5px; color:#d02e2e;">
+          [하이브리드] 70개 수학 탐구 주제 & A4 보고서 센터
+        </h3>
+        <p class="specimen-body font-pretendard">
+          웹 브라우저 화면 탐색(필터/모달/대시보드)에서는 <strong>프리텐다드(Pretendard)</strong>로 눈의 피로를 없애고, 
+          최종 A4 인쇄 시에는 <strong>코펍바탕(KoPub Batang)</strong> 또는 <strong>프리텐다드 정돈형</strong>으로 선명하게 출력하는 모던 에디토리얼 아키텍처입니다.
+        </p>
+        <div class="specimen-math font-pretendard">
+          추천 스타일 토큰: font-paper = 'Pretendard', font-title = 'GmarketSans', font-pen = 'Nanum Pen Script'
+        </div>
+      </div>
+      <div class="font-badges">
+        <span class="badge pro">가독성 + 디자인 완성도 100%</span>
+        <span class="badge pro">웹/모바일/태블릿 최적화</span>
+        <span class="badge">자간 -0.02em 미세 교정</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
