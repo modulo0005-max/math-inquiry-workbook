@@ -66,7 +66,22 @@ $$\\therefore m^3 + qm + p = 0$$
 
 역으로 실근 $m$에 대해 $\\ell: y = mx - m^2$를 접으면 두 대칭 조건이 정확히 성립한다.
 
-### 10.3 일반 삼차방정식의 치환
+### 10.3 중근과 서로 다른 접기선의 수
+$S=4q^3+27p^2$로 두면 판별식은 $\\Delta=-S$이다.
+
+| 조건 | 근의 구조 | 서로 다른 접기선 수 |
+| --- | --- | --- |
+| $S>0$ | 실근 1개, 비실근 2개 | 1개 |
+| $S<0$ | 서로 다른 실근 3개 | 3개 |
+| $S=0$, $(p,q)\\ne(0,0)$ | 이중근과 단순근 | 2개 |
+| $p=q=0$ | 0이 삼중근 | 1개 |
+
+중복도는 서로 다른 해의 수가 아니다. 예를 들어 $m^3-3m+2=(m-1)^2(m+2)$의 서로 다른 실근은 1, -2이고, 대응하는 접기선은 $y=x-1$, $y=-2x-4$ 두 개이다.
+$p=q=0$은 B가 목표 직선 위에 있는 특수 배치이므로 두 비퇴화 포물선의 공통접선 설명과 구분한다.
+
+실제 종이의 경계와 가시성 때문에 찾지 못한 선이 있을 수 있다. 두 점이 선의 반대쪽에 있으면 반투명 종이나 빛을 이용하여 각 점과 목표 직선의 겹침을 확인한다. 측정값과 이론값을 별도로 기록한다.
+
+### 10.4 일반 삼차방정식의 치환
 일반식 $ax^3 + bx^2 + cx + d = 0$ ($a \\neq 0$)은 $x = t - \\frac{b}{3a}$로 치환하여 $t^3 + qt + p = 0$으로 변환한다:
 - $q = \\frac{3ac - b^2}{3a^2}$
 - $p = \\frac{2b^3 - 9abc + 27a^2d}{27a^3}$
@@ -269,6 +284,10 @@ $$\\therefore m^3 + qm + p = 0$$
           </div>
           <div className="bg-[#fffdf7] p-5 rounded-2xl border border-[rgba(47,45,45,0.12)] shadow-paper-sm">
             <MarkdownRenderer content={origamiMathMarkdown} />
+            <div className="flex flex-wrap gap-3 mt-5 text-sm font-bold">
+              <a href="./origami-20261222/student.html" target="_blank" rel="noreferrer" className="underline text-[#254f4a]">12월 22일 학생용 인쇄 체험지</a>
+              <a href="./origami-20261222/teacher.html" target="_blank" rel="noreferrer" className="underline text-[#254f4a]">교사용 해설과 운영안</a>
+            </div>
           </div>
         </section>
       )}
