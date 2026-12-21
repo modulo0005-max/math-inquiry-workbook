@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>종이접기 기하학을 활용한 삼차방정식의 해 찾기 (랜덤 문제 에디션)</title>
+  <style>
+    /* 이서윤체 웹폰트 (눈누 CDN) */
+    @font-face {
+      font-family: 'LeeSeoyun';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-ivory: #FAF8F5;
+      --paper-white: #FFFFFF;
+      --charcoal: #2E2D29;
+      --muted: #68645D;
+      --border: #E2DCD2;
+      --sand: #D5C8B3;
+      --sand-soft: #F3EFE8;
+      --cardinal: #8C1515;
+      --cardinal-hover: #701111;
+      --cardinal-soft: #F9ECEC;
+      --forest: #1E5A47;
+      --forest-soft: #E9F3EF;
+      --indigo: #2563EB;
+      --indigo-soft: #EFF6FF;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'LeeSeoyun', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background-color: var(--bg-ivory);
+      color: var(--charcoal);
+      background-image: radial-gradient(rgba(104, 100, 93, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .math-expr {
+      font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 20px;
+      box-shadow: 0 3px 12px rgba(46, 45, 41, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--cardinal); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 21px; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 800; color: var(--charcoal); }
+    .brand-sub { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+    .main-nav {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      background: var(--sand-soft); padding: 5px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .nav-tab {
+      border: none; background: transparent; border-radius: 10px;
+      padding: 8px 14px; font-family: inherit; font-size: 14.5px; font-weight: 800;
+      color: var(--charcoal); cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .nav-tab.active { background: var(--cardinal); color: #fff; }
+
+    .mode-switch {
+      display: inline-flex; align-items: center; background: var(--sand-soft);
+      border: 1.5px solid var(--border); border-radius: 11px; padding: 4px; gap: 4px;
+    }
+    .mode-btn {
+      border: none; background: transparent; border-radius: 8px;
+      padding: 6px 12px; font-family: inherit; font-size: 13.5px; font-weight: 800;
+      color: var(--charcoal); cursor: pointer; white-space: nowrap;
+    }
+    .mode-btn.active { background: var(--cardinal); color: #fff; }
+
+    .stamp-pill {
+      background: var(--sand-soft); border: 1.5px solid var(--sand); color: var(--charcoal);
+      font-size: 13.5px; font-weight: 800; padding: 7px 12px; border-radius: 10px; white-space: nowrap;
+    }
+
+    .container { max-width: 1560px; width: 100%; margin: 0 auto; padding: 22px 24px 40px; flex: 1; }
+    .hidden { display: none !important; }
+
+    .card {
+      background: var(--paper-white); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px;
+      box-shadow: 0 4px 14px rgba(46, 45, 41, 0.04);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 13px; font-weight: 800; padding: 4px 11px; border-radius: 999px;
+    }
+    .pill-cardinal { background: var(--cardinal-soft); color: var(--cardinal); }
+    .pill-sand { background: var(--sand-soft); color: var(--charcoal); border: 1px solid var(--sand); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #FDE68A; }
+
+    .btn {
+      border: none; border-radius: 11px; font-family: inherit; font-weight: 800; font-size: 15px;
+      padding: 10px 16px; min-height: 42px; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--cardinal); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--cardinal-hover); }
+    .btn-emerald { background: var(--forest); color: #fff; }
+    .btn-amber { background: #D97706; color: #fff; }
+    .btn-outline { background: #fff; color: var(--charcoal); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--sand-soft); }
+
+    .split-layout {
+      display: grid; grid-template-columns: 0.92fr 1.38fr; gap: 18px; align-items: start;
+    }
+    @media (max-width: 980px) { .split-layout { grid-template-columns: 1fr; } }
+
+    .tr-3col-layout {
+      display: grid; grid-template-columns: 1fr 1.25fr 0.78fr; gap: 16px; align-items: start;
+    }
+    @media (max-width: 1200px) {
+      .tr-3col-layout { grid-template-columns: 1fr 1fr; }
+      .tr-helper-col { grid-column: 1 / -1; }
+    }
+    @media (max-width: 800px) { .tr-3col-layout { grid-template-columns: 1fr; } }
+
+    .canvas-card { padding: 0; overflow: hidden; }
+    .canvas-top {
+      padding: 12px 16px; background: var(--sand-soft); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 800; color: var(--charcoal);
+    }
+    .canvas-wrap { width: 100%; height: 520px; background: #fff; position: relative; }
+    @media (max-width: 640px) { .canvas-wrap { height: 340px; } }
+    canvas.main-cv { width: 100%; height: 100%; display: block; }
+    .canvas-legend {
+      padding: 10px 16px; background: #fff; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; font-weight: 700; color: var(--muted);
+    }
+
+    .course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 680px) { .course-grid { grid-template-columns: 1fr; } }
+    .course-card {
+      background: #fff; border: 2px solid var(--border); border-radius: var(--radius-lg);
+      padding: 18px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .course-card:hover { border-color: var(--cardinal); transform: translateY(-2px); }
+
+    .history-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+    @media (max-width: 1024px) { .history-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .history-grid { grid-template-columns: 1fr; } }
+    .era-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      padding: 18px; border-top: 5px solid var(--cardinal);
+    }
+
+    .fb-box { border-radius: 10px; padding: 11px 14px; font-size: 14.5px; font-weight: 700; line-height: 1.6; margin: 12px 0; }
+    .fb-info { background: var(--sand-soft); border-left: 4px solid var(--sand); color: var(--charcoal); }
+    .fb-ok { background: var(--forest-soft); border-left: 4px solid var(--forest); color: #164435; }
+    .fb-warn { background: var(--cardinal-soft); border-left: 4px solid var(--cardinal); color: var(--cardinal-hover); }
+
+    .num-input, .log-input {
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 16px; font-weight: 800; text-align: center; background: #fff; color: var(--charcoal);
+    }
+    .num-input:focus, .log-input:focus { outline: none; border-color: var(--cardinal); box-shadow: 0 0 0 3px rgba(140, 21, 21, 0.12); }
+
+    .choice-btn {
+      display: block; width: 100%; text-align: left; padding: 11px 13px; margin-bottom: 8px;
+      border: 1.5px solid var(--border); border-radius: 10px; background: #fff; color: var(--charcoal);
+      font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    }
+    .choice-btn:hover { background: var(--cardinal-soft); border-color: var(--cardinal); }
+
+    .log-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; font-weight: 700;
+    }
+    .log-input { width: 190px; text-align: left; font-size: 14.5px; }
+    .tr-principle-box {
+      background: var(--sand-soft); border: 1.5px solid var(--sand); border-radius: 12px;
+      padding: 10px 13px; margin-bottom: 12px; font-size: 14px; line-height: 1.55;
+    }
+    .tr-flow-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .tr-flow-node {
+      border: 1.5px solid var(--border); background: #FAF8F5;
+      border-radius: 11px; padding: 10px 12px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .tr-flow-node.active { border-color: var(--cardinal); background: var(--cardinal-soft); }
+    .tr-flow-node.done { border-color: #96C4B5; background: var(--forest-soft); }
+    .tr-flow-note {
+      margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--forest);
+      background: rgba(255,255,255,0.85); border-radius: 6px; padding: 2px 7px;
+    }
+    .tr-horner-box {
+      margin-top: 14px; background: var(--charcoal); color: #FAF8F5;
+      border-radius: 12px; padding: 13px; font-size: 13.5px;
+    }
+    .tr-horner-table {
+      width: 100%; border-collapse: collapse; margin-top: 8px;
+      font-family: Georgia, monospace; text-align: center;
+    }
+    .tr-horner-table td { padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,0.16); }
+
+    .vault-card {
+      max-width: 640px; margin: 0 auto 22px; background: var(--charcoal); color: #fff;
+      border: 3px solid var(--sand); border-radius: 22px; padding: 26px; text-align: center;
+    }
+    .vault-card.unlocked { border-color: #34D399; box-shadow: 0 12px 30px rgba(30,90,71,0.35); }
+    .dials-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+    .dial-box { background: #1C1B18; border: 2px solid #524F48; border-radius: 14px; padding: 10px; }
+    .dial-num {
+      background: #fff; color: var(--charcoal); border-radius: 9px; font-size: 38px;
+      font-weight: 900; padding: 10px 0; margin: 8px 0; font-family: Georgia, monospace;
+    }
+    .clue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .clue-grid { grid-template-columns: 1fr; } }
+
+    input[type="range"] { width: 100%; accent-color: var(--cardinal); cursor: pointer; height: 22px; }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 통합 헤더 -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">⊿</div>
+        <div>
+          <div class="brand-sub">수리융합탐구동아리(2026 M.S.G.)</div>
+          <h1>종이접기 기하학을 활용한 삼차방정식의 해 찾기</h1>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="핵심 메뉴">
+        <button id="nav-history" class="nav-tab active" onclick="switchSec('history')">① 수학사적 배경</button>
+        <button id="nav-principle" class="nav-tab" onclick="switchSec('principle')">② 원리 탐구</button>
+        <button id="nav-lab" class="nav-tab" onclick="switchSec('lab')">③ 모의 실험</button>
+        <button id="nav-trainer" class="nav-tab" onclick="switchSec('trainer')">④ 단계별 학습</button>
+        <button id="nav-quiz" class="nav-tab" onclick="switchSec('quiz')">⑤ 확인 평가</button>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="mode-switch" role="group" aria-label="수준별 보기 모드">
+          <button id="mode-basic" class="mode-btn active" onclick="setTrackMode('basic')">고1: 선대칭이동</button>
+          <button id="mode-adv" class="mode-btn" onclick="setTrackMode('adv')">고2: 포물선(기하)</button>
+        </div>
+        <div class="stamp-pill" id="stamp-badge">이수 현황 0 / 3</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ① 수학사적 배경 -->
+  <section id="sec-history" class="container">
+    <div class="course-grid">
+      <div class="course-card" onclick="switchSec('lab'); generateRandomLabEq();">
+        <div>
+          <span class="pill pill-amber">🎲 랜덤 실험 코스</span>
+          <div style="font-size:18px; font-weight:800; margin-top:6px;">무작위 삼차방정식 생성 → 모든 실근 탐색</div>
+        </div>
+        <span style="font-size:24px; color:var(--amber);">→</span>
+      </div>
+      <div class="course-card" onclick="switchSec('trainer'); loadRandomTrProblem();">
+        <div>
+          <span class="pill pill-cardinal">📚 랜덤 5단계 학습</span>
+          <div style="font-size:18px; font-weight:800; margin-top:6px;">새 랜덤 방정식 → 5단계 작도 &amp; 검산</div>
+        </div>
+        <span style="font-size:24px; color:var(--cardinal);">→</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="pill pill-cardinal">🏛️ 기원전 430년 델로스(Delos)의 정육면체 배적 문제</span>
+      <h2 style="margin:10px 0; font-size:24px; color:var(--charcoal);">정육면체의 부피를 정확히 2배로 늘리는 한 변의 길이</h2>
+      <p style="margin:0; font-size:16.5px; line-height:1.75; color:var(--muted);">
+        한 변의 길이가 <span class="math-expr">1</span>인 정육면체의 부피를 <span class="math-expr">2</span>배로 만들려면, 새 정육면체의 한 변의 길이 <span class="math-expr">x</span>는 삼차방정식 <strong class="math-expr">x³ − 2 = 0</strong>의 실근인 <strong>∛2 ≈ 1.2599</strong>를 만족해야 합니다.
+        이 <strong>랜덤 문제 에디션</strong>에서는 모의 실험(③), 단계별 학습(④), 확인 평가(⑤) 모두 매번 새로운 무작위 문제를 출제하여 실근 탐색과 검산 능력을 반복 훈련할 수 있습니다.
+      </p>
+    </div>
+
+    <div class="history-grid">
+      <div class="era-card" style="border-top-color:#68645D;">
+        <div style="font-size:13px; font-weight:800; color:#68645D;">1단계 · 1837년 방첼(Wantzel)</div>
+        <h3 style="margin:8px 0; font-size:18px;">유클리드 작도의 한계 증명</h3>
+        <p style="margin:0; font-size:14.5px; color:var(--muted); line-height:1.65;">직선(1차식)과 원(2차식)의 연립방정식만으로는 확장 차수가 2의 거듭제곱(<span class="math-expr">2ⁿ</span>)인 수만 작도할 수 있으므로 <span class="math-expr">∛2</span>는 작도 불능임을 증명하였습니다.</p>
+      </div>
+      <div class="era-card" style="border-top-color:var(--indigo);">
+        <div style="font-size:13px; font-weight:800; color:var(--indigo);">2단계 · 1867년 릴(Lill)</div>
+        <h3 style="margin:8px 0; font-size:18px;">릴의 직각 경로와 조립제법</h3>
+        <p style="margin:0; font-size:14.5px; color:var(--muted); line-height:1.65;">삼차방정식의 계수 <span class="math-expr">(a, b, c, d)</span>를 반시계 방향으로 <span class="math-expr">90°</span>씩 회전하여 연결함으로써 대수방정식을 기하학적 경로로 변환하였습니다.</p>
+      </div>
+      <div class="era-card" style="border-top-color:var(--cardinal);">
+        <div style="font-size:13px; font-weight:800; color:var(--cardinal);">3단계 · 1936년 벨로크(Beloch)</div>
+        <h3 style="margin:8px 0; font-size:18px;">벨로크 동시 접기</h3>
+        <p style="margin:0; font-size:14.5px; color:var(--muted); line-height:1.65;">두 점 <span class="math-expr">O, F₂</span>를 두 직선 <span class="math-expr">L₁, L₂</span> 위에 동시에 포개어 접으면 두 포물선의 공통접선이 작도되어 삼차방정식의 실근을 구할 수 있음을 보였습니다.</p>
+      </div>
+      <div class="era-card" style="border-top-color:var(--forest);">
+        <div style="font-size:13px; font-weight:800; color:var(--forest);">4단계 · 1989년 후지타-하토리</div>
+        <h3 style="margin:8px 0; font-size:18px;">오리가미 제6공리 정립</h3>
+        <p style="margin:0; font-size:14.5px; color:var(--muted); line-height:1.65;">종이접기의 7가지 공리 체계 중 제6공리(벨로크 접기)를 정립하여 임의의 삼차방정식 풀이 및 각의 3등분 작도를 체계화하였습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 원리 탐구 -->
+  <section id="sec-principle" class="container hidden">
+    <div class="split-layout">
+      <div class="card">
+        <span id="pr-badge" class="pill pill-cardinal">고1: 선대칭이동 관점</span>
+        <h2 id="pr-title" style="margin:10px 0; font-size:22px;">종이접기로 삼차방정식의 해를 구하는 원리</h2>
+        <div id="pr-body" style="font-size:15.5px; line-height:1.72; color:var(--muted);"></div>
+        <div id="pr-proof" class="fb-box fb-info" style="font-size:14px; font-weight:600; margin-top:14px;"></div>
+
+        <div style="margin-top:16px; background:var(--sand-soft); padding:14px; border-radius:12px; border:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-bottom:8px;">
+            <span>접는 선 각도 조절 (<span class="math-expr">x³ − 2 = 0</span>):</span>
+            <span id="pr-r-lbl" style="color:var(--cardinal);">m = 0.85</span>
+          </div>
+          <input type="range" id="pr-slider" min="-2.2" max="2.2" step="0.01" value="0.85" oninput="prR=parseFloat(this.value); drawPrinciple();" />
+          <button class="btn btn-emerald" style="width:100%; margin-top:10px;" onclick="prR=1.2599; document.getElementById('pr-slider').value=prR; drawPrinciple();">
+            ✨ 정답 위치 정렬 (∛2 ≈ 1.26)
+          </button>
+        </div>
+      </div>
+
+      <div class="card canvas-card">
+        <div class="canvas-top">
+          <span>📐 통합 좌표계 원리 뷰어 (L₁: x = −2, L₂: y = 2, F₂(−1, −2))</span>
+          <span id="pr-status" style="color:var(--cardinal);">탐색 중</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="prCanvas" class="main-cv"></canvas></div>
+        <div class="canvas-legend">
+          <span>● O(0,0) &amp; L₁(세로선)</span>
+          <span>● F₂=−T &amp; L₂(가로선)</span>
+          <span>━ 접는 선(대칭축)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 모의 실험 (랜덤 방정식 생성 중심) -->
+  <section id="sec-lab" class="container hidden">
+    <div class="split-layout">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:21px;">🧪 삼차방정식 모의 실험</h2>
+          <button class="btn btn-amber" style="padding:7px 13px; min-height:36px; font-size:14px;" onclick="generateRandomLabEq()">🎲 새 랜덤 문제</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-outline" style="padding:6px 11px; min-height:34px; font-size:13.5px;" onclick="setLabPreset('root1')">랜덤 1근</button>
+          <button class="btn btn-outline" style="padding:6px 11px; min-height:34px; font-size:13.5px;" onclick="setLabPreset('root3')">랜덤 3근</button>
+          <button class="btn btn-outline" style="padding:6px 11px; min-height:34px; font-size:13.5px;" onclick="setLabEq(1,0,-3,1)">x³ − 3x + 1 = 0</button>
+        </div>
+
+        <div id="lab-eq-box" class="math-expr" style="background:var(--charcoal); color:#fff; border-radius:12px; padding:14px 16px; font-size:20px; font-weight:800; margin-bottom:14px;">
+          x³ − 2 = 0
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+          <div style="background:var(--sand-soft); padding:10px; border-radius:10px; border:1px solid var(--border); font-size:14px; font-weight:700;">
+            <div style="display:flex; justify-content:space-between;"><span>a (x³)</span><span id="la-v">1</span></div>
+            <input type="range" id="la-i" min="1" max="2" step="1" value="1" oninput="updateLabCoeffs()" />
+          </div>
+          <div style="background:var(--sand-soft); padding:10px; border-radius:10px; border:1px solid var(--border); font-size:14px; font-weight:700;">
+            <div style="display:flex; justify-content:space-between;"><span>b (x²)</span><span id="lb-v">0</span></div>
+            <input type="range" id="lb-i" min="-4" max="4" step="1" value="0" oninput="updateLabCoeffs()" />
+          </div>
+          <div style="background:var(--sand-soft); padding:10px; border-radius:10px; border:1px solid var(--border); font-size:14px; font-weight:700;">
+            <div style="display:flex; justify-content:space-between;"><span>c (x)</span><span id="lc-v">0</span></div>
+            <input type="range" id="lc-i" min="-6" max="4" step="1" value="0" oninput="updateLabCoeffs()" />
+          </div>
+          <div style="background:var(--sand-soft); padding:10px; border-radius:10px; border:1px solid var(--border); font-size:14px; font-weight:700;">
+            <div style="display:flex; justify-content:space-between;"><span>d (상수)</span><span id="ld-v">-2</span></div>
+            <input type="range" id="ld-i" min="-8" max="8" step="1" value="-2" oninput="updateLabCoeffs()" />
+          </div>
+        </div>
+
+        <div style="background:var(--sand-soft); padding:12px 14px; border-radius:12px; border:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-bottom:6px;">
+            <span>실근 후보 m 조절</span>
+            <span id="lab-r-txt" style="color:var(--cardinal); font-family:monospace;">m = 0.70</span>
+          </div>
+          <input type="range" id="lab-r-sl" min="-3.5" max="3.5" step="0.01" value="0.7" oninput="labR=parseFloat(this.value); drawLab();" />
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <button class="btn btn-emerald" style="flex:1;" onclick="snapLabRoot()">✨ 다음 미발견 실근 정렬</button>
+            <button id="lab-play-btn" class="btn btn-primary" style="flex:1;" onclick="toggleLabAuto()">▶ 자동 스캔</button>
+          </div>
+        </div>
+
+        <div id="lab-fb" class="fb-box fb-info">랜덤 문제의 모든 실근을 찾으세요.</div>
+        <div id="lab-roots-box" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"></div>
+      </div>
+
+      <div class="card canvas-card">
+        <div class="canvas-top">
+          <span>📐 통합 좌표평면 실험실</span>
+          <span id="lab-geo-txt" style="color:var(--muted);">L₁: x=-2, L₂: y=2</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="labCanvas" class="main-cv"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 5단계 학습 (랜덤 방정식 중심) -->
+  <section id="sec-trainer" class="container hidden">
+    <div class="log-bar">
+      <span>📝 탐구 기록지:</span>
+      <input id="student-id" class="log-input" type="text" placeholder="학번 이름 (예: 10101 홍길동)" />
+      <span id="log-summary" style="color:var(--muted); flex:1;">단계별 학습 완료 0건 · 확인 평가 미완료</span>
+      <button class="btn btn-outline" style="padding:6px 12px; min-height:36px; font-size:13.5px;" onclick="copyActivityLog()">📋 탐구 결과 복사(제출용)</button>
+      <span id="copy-msg" style="color:var(--forest); font-size:13.5px;"></span>
+    </div>
+
+    <div class="card" style="padding:14px 18px; margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button id="trp-0" class="btn btn-amber" style="padding:7px 13px; min-height:36px; font-size:14px;" onclick="loadRandomTrProblem('1root')">🎲 랜덤 문제 1 (1실근)</button>
+        <button id="trp-1" class="btn btn-outline" style="padding:7px 13px; min-height:36px; font-size:14px;" onclick="loadRandomTrProblem('3roots')">🎲 랜덤 문제 2 (3실근)</button>
+        <button id="trp-2" class="btn btn-outline" style="padding:7px 13px; min-height:36px; font-size:14px;" onclick="loadRandomTrProblem('mixed')">🎲 랜덤 문제 3 (자유)</button>
+      </div>
+      <span id="tr-step-badge" class="pill pill-cardinal">STEP 1 / 5</span>
+    </div>
+
+    <div class="tr-3col-layout">
+      <div class="card">
+        <div id="tr-eq-box" class="math-expr" style="background:var(--charcoal); color:#fff; border-radius:11px; padding:12px 16px; font-size:19px; font-weight:800; margin-bottom:12px;"></div>
+        <h3 id="tr-title" style="margin:0 0 8px; font-size:19px;"></h3>
+        <p id="tr-desc" style="margin:0 0 12px; font-size:15px; color:var(--muted); line-height:1.6;"></p>
+        <div id="tr-principle" class="tr-principle-box"></div>
+        <div id="tr-quiz"></div>
+        <div id="tr-fb" class="fb-box fb-info"></div>
+        <div style="display:flex; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid var(--border);">
+          <button id="tr-prev" class="btn btn-outline" onclick="trMove(-1)">← 이전 단계</button>
+          <button id="tr-next" class="btn btn-primary" onclick="trNextAction()" disabled>다음 단계로 →</button>
+        </div>
+      </div>
+
+      <div class="card canvas-card">
+        <div class="canvas-top">
+          <span>📐 단계별 학습 실시간 작도 뷰어</span>
+          <span id="tr-mode-hint" style="font-size:13px; color:var(--muted);">고1 선대칭 모드</span>
+        </div>
+        <div class="canvas-wrap" style="height:540px;"><canvas id="trCanvas" class="main-cv"></canvas></div>
+      </div>
+
+      <aside class="card tr-helper-col" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0; font-size:16px; font-weight:800;">🧭 5단계 알고리즘 도움말</h3>
+          <span style="font-size:12.5px; color:var(--muted); font-weight:700;">클릭 이동</span>
+        </div>
+        <div id="tr-flow-list" class="tr-flow-list"></div>
+        <div class="tr-horner-box">
+          <div style="font-weight:800; color:#F3EFE8; margin-bottom:3px;">📊 조립제법 실시간 검산</div>
+          <div style="font-size:12px; color:#D5C8B3;">P(x) = ((ax + b)x + c)x + d</div>
+          <table id="tr-horner-tbl" class="tr-horner-table"></table>
+          <div id="tr-horner-rem" style="margin-top:6px; font-size:12.5px; font-weight:800; color:#FCD34D; text-align:right;">STEP 5에서 자동 검산</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ⑤ 확인 평가 (랜덤 3문항 생성형 다이얼) -->
+  <section id="sec-quiz" class="container hidden">
+    <div id="vault-card" class="vault-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:16px; font-weight:800; color:#FCD34D;">🔐 랜덤 확인 평가 (3자리 정답 코드)</span>
+        <button class="btn btn-amber" style="padding:6px 12px; min-height:34px; font-size:13.5px;" onclick="generateRandomQuiz()">🎲 새 랜덤 문제 세트</button>
+      </div>
+      <div class="dials-row">
+        <div class="dial-box">
+          <button class="btn btn-outline" style="width:100%; min-height:36px; padding:2px;" onclick="stepDial(0,1)">▲</button>
+          <div id="d0" class="dial-num">0</div>
+          <button class="btn btn-outline" style="width:100%; min-height:36px; padding:2px;" onclick="stepDial(0,-1)">▼</button>
+        </div>
+        <div class="dial-box">
+          <button class="btn btn-outline" style="width:100%; min-height:36px; padding:2px;" onclick="stepDial(1,1)">▲</button>
+          <div id="d1" class="dial-num">0</div>
+          <button class="btn btn-outline" style="width:100%; min-height:36px; padding:2px;" onclick="stepDial(1,-1)">▼</button>
+        </div>
+        <div class="dial-box">
+          <button class="btn btn-outline" style="width:100%; min-height:36px; padding:2px;" onclick="stepDial(2,1)">▲</button>
+          <div id="d2" class="dial-num">0</div>
+          <button class="btn btn-outline" style="width:100%; min-height:36px; padding:2px;" onclick="stepDial(2,-1)">▼</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; font-size:16px;" onclick="checkVault()">🔓 정답 확인</button>
+      <div id="vault-msg" style="margin-top:12px; font-size:15px; font-weight:700; color:#E2DCD2;">아래 3개의 랜덤 문항을 풀어 다이얼을 맞추세요.</div>
+    </div>
+
+    <div id="quiz-clues" class="clue-grid"></div>
+  </section>
+
+  <script>
+    let activeSec = 'history';
+    let trackMode = 'basic';
+    const stamps = { lab: false, trainer: false, quiz: false };
+
+    function evalCubic(x, { a, b, c, d }) { return ((a * x + b) * x + c) * x + d; }
+
+    function findRoots(coeffs) {
+      const roots = [];
+      let px = -8, py = evalCubic(px, coeffs);
+      for (let i = 1; i <= 1600; i++) {
+        const cx = -8 + i * 0.01, cy = evalCubic(cx, coeffs);
+        if (Math.abs(cy) < 1e-8) { if (!roots.some(r => Math.abs(r - cx) < 0.01)) roots.push(cx); }
+        else if (py * cy < 0) {
+          let lo = px, hi = cx;
+          for (let it = 0; it < 40; it++) {
+            const mid = (lo + hi) * 0.5;
+            if (evalCubic(lo, coeffs) * evalCubic(mid, coeffs) <= 0) hi = mid; else lo = mid;
+          }
+          const r = (lo + hi) * 0.5;
+          if (!roots.some(v => Math.abs(v - r) < 0.01)) roots.push(r);
+        }
+        px = cx; py = cy;
+      }
+      return roots.sort((x, y) => x - y);
+    }
+
+    function getUnifiedGeo({ a, b, c, d }) {
+      const lill = [
+        { x: 0, y: 0 }, { x: a, y: 0 }, { x: a, y: b }, { x: a - c, y: b }, { x: a - c, y: b - d }
+      ];
+      return { lill, T: lill[4], F1: { x: 0, y: 0 }, k1: -2 * a, F2: { x: c - a, y: d - b }, k2: -(b + d) };
+    }
+
+    function reflectNormal(px, py, m, k) {
+      const den = 1 + m * m, val = px + m * py - k;
+      return { x: px - (2 * val) / den, y: py - (2 * m * val) / den };
+    }
+
+    function polyStr({ a, b, c, d }) {
+      const out = [];
+      const add = (v, s) => {
+        if (v === 0) return;
+        const abs = Math.abs(v), cStr = (abs === 1 && s) ? '' : String(abs);
+        out.push(out.length === 0 ? (v < 0 ? '−' : '') + cStr + s : (v < 0 ? ' − ' : ' + ') + cStr + s);
+      };
+      add(a, 'x³'); add(b, 'x²'); add(c, 'x'); add(d, '');
+      return out.join('') + ' = 0';
+    }
+
+    function pickRandomCubic(mode = 'mixed') {
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      if (mode === '3roots') {
+        const pool = [-3, -2, -1, 0, 1, 2, 3];
+        let r1 = pick(pool), r2 = pick(pool), r3 = pick(pool);
+        while (r2 === r1) r2 = pick(pool);
+        while (r3 === r1 || r3 === r2) r3 = pick(pool);
+        const [a1, a2, a3] = [r1, r2, r3].sort((x, y) => x - y);
+        return { a: 1, b: -(a1 + a2 + a3), c: a1 * a2 + a2 * a3 + a3 * a1, d: -a1 * a2 * a3 };
+      }
+      if (mode === '1root') {
+        const dVal = pick([-8, -6, -4, -3, -2, 2, 3, 4, 6]);
+        return { a: 1, b: 0, c: 0, d: dVal };
+      }
+      const r1 = pick([-2, -1, 1, 2]);
+      const p = pick([-1, 0, 1]);
+      const q = pick([-2, -1, 1, 2]);
+      return { a: 1, b: p - r1, c: q - p * r1, d: -q * r1 };
+    }
+
+    function updateStampBadge() {
+      const cnt = Object.values(stamps).filter(Boolean).length;
+      document.getElementById('stamp-badge').textContent = `이수 현황 ${cnt} / 3`;
+    }
+
+    function switchSec(sec) {
+      if (labAutoId && sec !== 'lab') {
+        clearInterval(labAutoId);
+        labAutoId = null;
+        const btn = document.getElementById('lab-play-btn');
+        if (btn) btn.textContent = '▶ 자동 스캔';
+      }
+      activeSec = sec;
+      ['history', 'principle', 'lab', 'trainer', 'quiz'].forEach(s => {
+        document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== sec);
+        document.getElementById(`nav-${s}`).classList.toggle('active', s === sec);
+      });
+      if (sec === 'principle') drawPrinciple();
+      if (sec === 'lab') drawLab();
+      if (sec === 'trainer') renderTr();
+    }
+
+    function setTrackMode(mode) {
+      trackMode = mode;
+      document.getElementById('mode-basic').classList.toggle('active', mode === 'basic');
+      document.getElementById('mode-adv').classList.toggle('active', mode === 'adv');
+      const isAdv = mode === 'adv';
+
+      document.getElementById('pr-badge').textContent = isAdv ? '고2: 포물선(기하) 관점' : '고1: 선대칭이동 관점';
+      document.getElementById('pr-body').innerHTML = isAdv
+        ? '초점 <strong>O</strong>와 준선 <strong>L₁</strong>이 만드는 파란 포물선, 초점 <strong>F₂</strong>와 준선 <strong>L₂</strong>가 만드는 보라 포물선의 <strong>공통접선</strong>을 단 한 번의 접기로 찾는 과정입니다.'
+        : '종이를 접으면 접힌 선이 <strong>선분 OO′와 F₂F₂′의 공통 수직이등분선(대칭축)</strong>이 됩니다. 두 점이 각각의 목표선 L₁, L₂ 위에 동시에 닿는 기울기가 곧 방정식의 해입니다.';
+
+      document.getElementById('pr-proof').innerHTML = isAdv
+        ? `<strong>📘 고2 기하 · 교과서적 포물선 공통접선 유도 과정 (접는 선 <span class="math-expr">ℓ: x − my = k</span>)</strong><br>
+           1) <strong>왜 포물선이 2개인가?</strong> 점 <span class="math-expr">O(0,0)</span>을 직선 <span class="math-expr">L₁: x = −2a</span> 위로 접으면 접는 선 위 임의의 점 <span class="math-expr">K</span>에서 <span class="math-expr">KO = KO′</span>(수직 거리)이므로, 접는 선은 초점 <span class="math-expr">O</span>·준선 <span class="math-expr">L₁</span>인 <strong>첫 번째 포물선 <span class="math-expr">y² = 4a(x + a)</span>의 접선</strong>입니다. 동시에 점 <span class="math-expr">F₂(c−a, d−b)</span>를 직선 <span class="math-expr">L₂: y = −(b+d)</span> 위로 접으면 같은 접는 선이 초점 <span class="math-expr">F₂</span>·준선 <span class="math-expr">L₂</span>인 <strong>두 번째 포물선 <span class="math-expr">(x − (c−a))² = 4d(y + b)</span>의 접선</strong>이 됩니다. 따라서 두 조건을 동시에 만족하는 직선은 <strong>두 포물선의 공통접선</strong>입니다.<br>
+           2) <strong>왜 <span class="math-expr">L₁, L₂, F₂</span>가 이렇게 설정되는가?</strong> 두 포물선에 동시에 접할 조건(판별식 <span class="math-expr">D = 0</span>)을 연립했을 때, 최종 식이 주어진 삼차방정식 <span class="math-expr">am³ + bm² + cm + d = 0</span>과 정확히 일치하도록 역설계한 정수 좌표입니다. 특히 <span class="math-expr">F₂</span>는 릴의 도착점 <span class="math-expr">T(a−c, b−d)</span>의 원점 대칭점(<span class="math-expr">−T</span>)입니다.<br>
+           3) <strong>첫 번째 접선 조건 (<span class="math-expr">D₁ = 0</span>):</strong> <span class="math-expr">x = my + k</span>를 <span class="math-expr">y² = 4a(x + a)</span>에 대입하여 정리하면 <span class="math-expr">y² − 4amy − 4a(k + a) = 0</span>입니다. 접선 조건 <span class="math-expr">D₁/4 = 4a²m² + 4a(k + a) = 0</span>에서 <strong><span class="math-expr">k = −a(1 + m²)</span></strong>를 얻습니다.<br>
+           4) <strong>두 번째 접선 조건 (<span class="math-expr">D₂ = 0</span>) 및 최종 도출:</strong> <span class="math-expr">y = (x − k)/m</span>을 두 번째 포물선 식에 대입해 판별식 <span class="math-expr">D₂ = 0</span>을 세운 뒤, 위에서 구한 <span class="math-expr">k = −a(1 + m²)</span>을 대입하고 양변을 정리하면 정확히 <strong><span class="math-expr">am³ + bm² + cm + d = 0</span></strong>이 도출됩니다.`
+        : `<strong>📘 고1 공통수학 · 선대칭이동 유도 과정 (접는 선 <span class="math-expr">ℓ: x − my = k</span>)</strong><br>
+           1) <strong>왜 선대칭 조건이 2개 필요한가?</strong> 종이를 한 번 접어 점 <span class="math-expr">O</span>를 직선 <span class="math-expr">L₁</span> 위에 포개면 접는 선 <span class="math-expr">ℓ</span>의 상수항 <span class="math-expr">k</span>가 기울기 <span class="math-expr">m</span>에 관한 식으로 정해지지만, <span class="math-expr">m</span>값은 아직 하나로 정해지지 않습니다. 여기에 <strong>두 번째 선대칭 조건(<span class="math-expr">F₂ → L₂</span>)</strong>을 동시에 적용해야 미지수 <span class="math-expr">m</span>에 대한 방정식이 완성되어 실근이 유한 개로 결정됩니다.<br>
+           2) <strong>왜 <span class="math-expr">F₂ = −T = (c−a, d−b)</span>와 <span class="math-expr">L₁: x = −2a</span>, <span class="math-expr">L₂: y = −(b+d)</span>인가?</strong> 두 선대칭이동(수직 조건 + 이등분 조건) 식을 연립했을 때, 분수 없이 깔끔한 정수 좌표로 <strong>주어진 삼차방정식 <span class="math-expr">am³ + bm² + cm + d = 0</span>이 도출되도록 역설계</strong>한 좌표입니다. 특히 <span class="math-expr">F₂</span>는 릴의 도착점 <span class="math-expr">T(a−c, b−d)</span>의 원점 대칭점(<span class="math-expr">−T</span>)입니다.<br>
+           3) <strong>첫 번째 조건 (<span class="math-expr">O(0,0) → L₁: x = −2a</span>):</strong> 원점 <span class="math-expr">O(0,0)</span>을 직선 <span class="math-expr">ℓ: x − my = k</span>에 대하여 선대칭이동한 점 <span class="math-expr">O′</span>의 <span class="math-expr">x</span>좌표는 <span class="math-expr">2k / (1 + m²)</span>입니다. 이것이 <span class="math-expr">−2a</span>와 같아야 하므로 <strong><span class="math-expr">k = −a(1 + m²)</span></strong>를 얻습니다.<br>
+           4) <strong>두 번째 조건 (<span class="math-expr">F₂(c−a, d−b) → L₂: y = −(b+d)</span>):</strong> 점 <span class="math-expr">F₂</span>를 <span class="math-expr">ℓ</span>에 대하여 선대칭이동한 점 <span class="math-expr">F₂′</span>의 <span class="math-expr">y</span>좌표 조건식에 <span class="math-expr">k = −a(1 + m²)</span>을 대입하고 양변에 <span class="math-expr">(1 + m²)</span>을 곱해 정리하면 정확히 <strong><span class="math-expr">am³ + bm² + cm + d = 0</span></strong>이 도출됩니다.`;
+      document.getElementById('tr-mode-hint').textContent = isAdv ? '고2 포물선(기하) 모드' : '고1 선대칭 모드';
+
+      drawPrinciple(); drawLab(); renderTr();
+    }
+
+    function drawUnifiedCanvas(cv, coeffs, rVal, opts = { showLill: true, showLines: true, showFold: true }) {
+      const wrap = cv.parentElement;
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width === 0) return false;
+      const dpr = window.devicePixelRatio || 1;
+      cv.width = rect.width * dpr; cv.height = rect.height * dpr;
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const drawLabel = (text, x, y, color) => {
+        ctx.save();
+        ctx.font = '800 13px "LeeSeoyun", sans-serif';
+        const w = ctx.measureText(text).width;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        ctx.fillRect(x - 3, y - 13, w + 6, 17);
+        ctx.fillStyle = color;
+        ctx.fillText(text, x, y);
+        ctx.restore();
+      };
+
+      const { a } = coeffs;
+      const { lill, T, F1, k1, F2, k2 } = getUnifiedGeo(coeffs);
+      const roots = findRoots(coeffs);
+      const aligned = roots.some(r => Math.abs(r - rVal) < 0.045);
+      const isAdv = trackMode === 'adv';
+
+      const xs = lill.map(p => p.x).concat([k1, F2.x, -3.5, 3.5]);
+      const ys = lill.map(p => p.y).concat([k2, F2.y, -3.5, 3.5]);
+      if (opts.showFold) {
+        const mFold = -rVal, kFold = -a * (1 + mFold * mFold);
+        const opRef = reflectNormal(F1.x, F1.y, mFold, kFold);
+        const fpRef = reflectNormal(F2.x, F2.y, mFold, kFold);
+        xs.push(opRef.x, fpRef.x);
+        ys.push(opRef.y, fpRef.y);
+      }
+      const minX = Math.min(...xs) - 1.6, maxX = Math.max(...xs) + 1.6;
+      const minY = Math.min(...ys) - 1.6, maxY = Math.max(...ys) + 1.6;
+      const sc = Math.min(W / (maxX - minX), H / (maxY - minY), 64);
+      const cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5;
+      const toS = (wx, wy) => ({ x: W * 0.5 + (wx - cx) * sc, y: H * 0.5 - (wy - cy) * sc });
+      const toW = (sx, sy) => ({ x: cx + (sx - W * 0.5) / sc, y: cy - (sy - H * 0.5) / sc });
+      const wTL = toW(0, 0), wBR = toW(W, H);
+
+      ctx.strokeStyle = '#EAE5DC'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let x = Math.floor(wTL.x); x <= Math.ceil(wBR.x); x++) { const sx = toS(x, 0).x; ctx.moveTo(sx, 0); ctx.lineTo(sx, H); }
+      for (let y = Math.floor(wBR.y); y <= Math.ceil(wTL.y); y++) { const sy = toS(0, y).y; ctx.moveTo(0, sy); ctx.lineTo(W, sy); }
+      ctx.stroke();
+
+      const org = toS(0, 0);
+      ctx.strokeStyle = '#68645D'; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.moveTo(0, org.y); ctx.lineTo(W, org.y); ctx.moveTo(org.x, 0); ctx.lineTo(org.x, H); ctx.stroke();
+
+      if (opts.showLill) {
+        ctx.strokeStyle = '#2E2D29'; ctx.lineWidth = 3; ctx.beginPath();
+        lill.forEach((p, i) => { const sp = toS(p.x, p.y); if (i === 0) ctx.moveTo(sp.x, sp.y); else ctx.lineTo(sp.x, sp.y); });
+        ctx.stroke();
+        const sT = toS(T.x, T.y);
+        ctx.fillStyle = '#7C3AED'; ctx.beginPath(); ctx.arc(sT.x, sT.y, 5.5, 0, Math.PI * 2); ctx.fill();
+        drawLabel(`T(${T.x},${T.y})`, sT.x + 8, sT.y - 6, '#5B21B6');
+      }
+
+      if (opts.showLines) {
+        ctx.save(); ctx.setLineDash([7, 5]); ctx.lineWidth = 2.2;
+        const sL1 = toS(k1, 0), sL2 = toS(0, k2);
+        ctx.strokeStyle = '#2563EB'; ctx.beginPath(); ctx.moveTo(sL1.x, 0); ctx.lineTo(sL1.x, H); ctx.stroke();
+        ctx.strokeStyle = '#7C3AED'; ctx.beginPath(); ctx.moveTo(0, sL2.y); ctx.lineTo(W, sL2.y); ctx.stroke();
+        ctx.restore();
+
+        drawLabel(`${isAdv ? '준선' : '목표선'} L₁ (x=${k1})`, sL1.x + 7, 24, '#1D4ED8');
+        drawLabel(`${isAdv ? '준선' : '목표선'} L₂ (y=${k2})`, 14, sL2.y - 8, '#6D28D9');
+
+        if (isAdv) {
+          if (Math.abs(F1.x - k1) > 1e-4) {
+            ctx.strokeStyle = 'rgba(37,99,235,0.6)'; ctx.lineWidth = 2.4; ctx.beginPath();
+            let st = false;
+            for (let y = wBR.y; y <= wTL.y; y += 0.05) {
+              const sp = toS((y * y) / (2 * (F1.x - k1)) + (F1.x + k1) * 0.5, y);
+              if (!st) { ctx.moveTo(sp.x, sp.y); st = true; } else ctx.lineTo(sp.x, sp.y);
+            }
+            ctx.stroke();
+          }
+          if (Math.abs(F2.y - k2) > 1e-4) {
+            ctx.strokeStyle = 'rgba(124,58,237,0.6)'; ctx.lineWidth = 2.4; ctx.beginPath();
+            let st = false;
+            for (let x = wTL.x; x <= wBR.x; x += 0.05) {
+              const sp = toS(x, ((x - F2.x) ** 2) / (2 * (F2.y - k2)) + (F2.y + k2) * 0.5);
+              if (!st) { ctx.moveTo(sp.x, sp.y); st = true; } else ctx.lineTo(sp.x, sp.y);
+            }
+            ctx.stroke();
+          }
+        }
+        const sF2 = toS(F2.x, F2.y);
+        const sT2 = toS(T.x, T.y);
+        ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(124,58,237,0.35)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(sT2.x, sT2.y); ctx.lineTo(sF2.x, sF2.y); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = '#7C3AED'; ctx.beginPath(); ctx.arc(sF2.x, sF2.y, 5.5, 0, Math.PI * 2); ctx.fill();
+        drawLabel(`F₂=−T(${F2.x},${F2.y})`, sF2.x + 8, sF2.y + 18, '#5B21B6');
+      }
+
+      if (opts.showFold) {
+        const m = -rVal, k = -a * (1 + m * m);
+        const pA = Math.abs(m) > 0.08 ? toS(wTL.x - 1, (k - (wTL.x - 1)) / m) : toS(k, wTL.y + 1);
+        const pB = Math.abs(m) > 0.08 ? toS(wBR.x + 1, (k - (wBR.x + 1)) / m) : toS(k, wBR.y - 1);
+
+        ctx.strokeStyle = aligned ? '#1E5A47' : '#8C1515';
+        ctx.lineWidth = aligned ? 4 : 2.8;
+        ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+
+        const op = reflectNormal(F1.x, F1.y, m, k), fp = reflectNormal(F2.x, F2.y, m, k);
+        const sOP = toS(op.x, op.y), sFP = toS(fp.x, fp.y), sF2 = toS(F2.x, F2.y);
+
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(37,99,235,0.55)'; ctx.beginPath(); ctx.moveTo(org.x, org.y); ctx.lineTo(sOP.x, sOP.y); ctx.stroke();
+        ctx.strokeStyle = 'rgba(124,58,237,0.55)'; ctx.beginPath(); ctx.moveTo(sF2.x, sF2.y); ctx.lineTo(sFP.x, sFP.y); ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#1E5A47'; ctx.beginPath(); ctx.arc(sOP.x, sOP.y, 6, 0, Math.PI * 2); ctx.fill();
+        drawLabel("O'", sOP.x + 8, sOP.y - 5, '#1E5A47');
+        ctx.fillStyle = aligned ? '#1E5A47' : '#8C1515'; ctx.beginPath(); ctx.arc(sFP.x, sFP.y, 6, 0, Math.PI * 2); ctx.fill();
+        drawLabel("F₂'", sFP.x + 8, sFP.y - 5, aligned ? '#1E5A47' : '#8C1515');
+
+        if (opts.showQ) {
+          const yQ = -a * rVal, sQ = toS(a, yQ);
+          ctx.save(); ctx.setLineDash([5, 3]); ctx.strokeStyle = '#1E5A47'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(org.x, org.y); ctx.lineTo(sQ.x, sQ.y); ctx.stroke(); ctx.restore();
+          ctx.fillStyle = '#1E5A47'; ctx.beginPath(); ctx.arc(sQ.x, sQ.y, 6.5, 0, Math.PI * 2); ctx.fill();
+          drawLabel(`Q(${a}, ${yQ.toFixed(2)})`, sQ.x + 9, sQ.y + 5, '#164435');
+        }
+      }
+
+      ctx.fillStyle = '#2563EB'; ctx.beginPath(); ctx.arc(org.x, org.y, 5.5, 0, Math.PI * 2); ctx.fill();
+      drawLabel('O(0,0)', org.x + 8, org.y + 18, '#1D4ED8');
+      return aligned;
+    }
+
+    /* ② 원리 탐구 */
+    let prR = 0.85;
+    function drawPrinciple() {
+      document.getElementById('pr-r-lbl').textContent = `m = ${prR.toFixed(2)}`;
+      const ok = drawUnifiedCanvas(document.getElementById('prCanvas'), { a: 1, b: 0, c: 0, d: -2 }, prR);
+      const st = document.getElementById('pr-status');
+      st.textContent = ok ? '✓ 정렬 완료!' : '탐색 중';
+      st.style.color = ok ? 'var(--forest)' : 'var(--cardinal)';
+    }
+
+    /* ③ 모의 실험 */
+    let labEq = pickRandomCubic('3roots'), labR = 0.7, labAutoId = null, labFoundRoots = [];
+
+    function generateRandomLabEq(mode = 'mixed') {
+      const c = pickRandomCubic(mode);
+      setLabEq(c.a, c.b, c.c, c.d);
+    }
+
+    function setLabPreset(type) {
+      generateRandomLabEq(type === 'root1' ? '1root' : '3roots');
+    }
+
+    function setLabEq(a, b, c, d) {
+      document.getElementById('la-i').value = a;
+      document.getElementById('lb-i').value = b;
+      document.getElementById('lc-i').value = c;
+      document.getElementById('ld-i').value = d;
+      updateLabCoeffs();
+    }
+
+    function updateLabCoeffs() {
+      labEq = {
+        a: parseInt(document.getElementById('la-i').value, 10),
+        b: parseInt(document.getElementById('lb-i').value, 10),
+        c: parseInt(document.getElementById('lc-i').value, 10),
+        d: parseInt(document.getElementById('ld-i').value, 10)
+      };
+      labFoundRoots = [];
+      document.getElementById('la-v').textContent = labEq.a;
+      document.getElementById('lb-v').textContent = labEq.b;
+      document.getElementById('lc-v').textContent = labEq.c;
+      document.getElementById('ld-v').textContent = labEq.d;
+      document.getElementById('lab-eq-box').textContent = polyStr(labEq);
+      const geo = getUnifiedGeo(labEq);
+      document.getElementById('lab-geo-txt').textContent = `L₁: x=${geo.k1}, L₂: y=${geo.k2}`;
+      drawLab();
+    }
+
+    function drawLab() {
+      document.getElementById('lab-r-txt').textContent = `m = ${labR.toFixed(2)}`;
+      document.getElementById('lab-r-sl').value = labR;
+      const roots = findRoots(labEq);
+      const ok = drawUnifiedCanvas(document.getElementById('labCanvas'), labEq, labR);
+      if (ok) {
+        const hit = roots.find(r => Math.abs(r - labR) < 0.045);
+        if (hit !== undefined && !labFoundRoots.some(v => Math.abs(v - hit) < 0.05)) {
+          labFoundRoots.push(hit);
+          labFoundRoots.sort((x, y) => x - y);
+        }
+      }
+      document.getElementById('lab-roots-box').innerHTML = roots.map((r, i) => {
+        const found = labFoundRoots.some(v => Math.abs(v - r) < 0.05);
+        return `<span class="pill" style="background:${found ? 'var(--forest-soft)' : 'var(--sand-soft)'}; color:${found ? 'var(--forest)' : 'var(--muted)'}; border:1px solid ${found ? '#96C4B5' : 'var(--border)'};">${found ? `✓ 실근 ${i + 1}: x ≈ ${r.toFixed(2)}` : `? 실근 ${i + 1} 미발견`}</span>`;
+      }).join('');
+      const fb = document.getElementById('lab-fb');
+      if (roots.length > 0 && labFoundRoots.length === roots.length) {
+        fb.className = 'fb-box fb-ok';
+        fb.textContent = `완료! 총 ${roots.length}개의 실근(${labFoundRoots.map(v => v.toFixed(2)).join(', ')})을 모두 찾았습니다!`;
+        stamps.lab = true; updateStampBadge();
+      } else {
+        fb.className = 'fb-box fb-info';
+        fb.textContent = `실근 ${roots.length}개 중 ${labFoundRoots.length}개 발견. 모두 찾아보세요!`;
+      }
+    }
+
+    function snapLabRoot() {
+      const roots = findRoots(labEq);
+      if (!roots.length) return;
+      const unfound = roots.filter(r => !labFoundRoots.some(v => Math.abs(v - r) < 0.05));
+      labR = unfound.length ? unfound[0] : roots[0];
+      drawLab();
+    }
+
+    function toggleLabAuto() {
+      const btn = document.getElementById('lab-play-btn');
+      if (labAutoId) { clearInterval(labAutoId); labAutoId = null; btn.textContent = '▶ 자동 스캔'; return; }
+      btn.textContent = '⏸ 정지';
+      labAutoId = setInterval(() => { labR += 0.03; if (labR > 3.2) labR = -3.2; drawLab(); }, 45);
+    }
+
+    /* ④ 단계별 학습 (랜덤 3슬롯) */
+    const trSlots = [pickRandomCubic('1root'), pickRandomCubic('3roots'), pickRandomCubic('mixed')];
+    const tr = { pIdx: 0, step: 0, solved: [false, false, false, false, false], r: 0.7, foundRoots: [], verifiedRoots: [], s2Dirs: ['R', 'U', 'L', 'D'], s4ConceptChoice: -1 };
+    const trLogs = [];
+
+    function updateLogSummary() {
+      const el = document.getElementById('log-summary');
+      if (el) el.textContent = `단계별 학습 완료 ${trLogs.length}건 · 확인 평가 ${stamps.quiz ? '완료 ✓' : '미완료'}`;
+    }
+
+    function trExpDirs({ a, b, c, d }) {
+      return [a > 0 ? 'R' : (a < 0 ? 'L' : 'Z'), b > 0 ? 'U' : (b < 0 ? 'D' : 'Z'), c > 0 ? 'L' : (c < 0 ? 'R' : 'Z'), d > 0 ? 'D' : (d < 0 ? 'U' : 'Z')];
+    }
+
+    function copyActivityLog() {
+      const name = (document.getElementById('student-id')?.value || '').trim() || '미입력';
+      const ta = document.createElement('textarea');
+      ta.value = `[랜덤 문제 에디션 탐구 기록]\n- 학생: ${name}\n- 완료: ${trLogs.join(', ') || '없음'}\n- 확인 평가: ${stamps.quiz ? '완료' : '미완료'}`;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); document.getElementById('copy-msg').textContent = '복사됨!'; setTimeout(() => { document.getElementById('copy-msg').textContent = ''; }, 2000); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function loadRandomTrProblem(mode = 'mixed') {
+      const idx = mode === '1root' ? 0 : (mode === '3roots' ? 1 : 2);
+      trSlots[idx] = pickRandomCubic(mode);
+      tr.pIdx = idx; tr.step = 0; tr.solved = [false, false, false, false, false]; tr.r = 0.7;
+      tr.foundRoots = []; tr.verifiedRoots = []; tr.s2Dirs = ['R', 'U', 'L', 'D']; tr.s4ConceptChoice = -1;
+      [0, 1, 2].forEach(i => document.getElementById(`trp-${i}`).className = i === idx ? 'btn btn-amber' : 'btn btn-outline');
+      renderTr();
+    }
+
+    function trMove(d) { const n = tr.step + d; if (n >= 0 && n <= 4) { tr.step = n; renderTr(); } }
+    function trNextAction() { if (tr.step < 4) trMove(1); else loadRandomTrProblem(tr.pIdx === 0 ? '1root' : (tr.pIdx === 1 ? '3roots' : 'mixed')); }
+
+    function renderTrFlowAndHorner(testX = null) {
+      const c = trSlots[tr.pIdx], geo = getUnifiedGeo(c), roots = findRoots(c);
+      const targetR = roots.reduce((best, v) => Math.abs(v - tr.r) < Math.abs(best - tr.r) ? v : best, roots[0]);
+      const steps = [
+        { code: 'STEP 1', title: '계수 표준화', note: `(${c.a}, ${c.b}, ${c.c}, ${c.d})` },
+        { code: 'STEP 2', title: '릴 도착점 T', note: `T(${geo.T.x}, ${geo.T.y})` },
+        { code: 'STEP 3', title: '목표선 L₁, L₂', note: `x=${geo.k1}, y=${geo.k2}` },
+        { code: 'STEP 4', title: '동시 접기 선', note: `${tr.foundRoots.length}/${roots.length}개` },
+        { code: 'STEP 5', title: '실근 역산·검산', note: `${tr.verifiedRoots.length}/${roots.length}개` }
+      ];
+      document.getElementById('tr-flow-list').innerHTML = steps.map((st, i) => {
+        const done = tr.solved[i], act = tr.step === i;
+        const cls = act ? 'tr-flow-node active' : (done ? 'tr-flow-node done' : 'tr-flow-node');
+        const col = done ? 'var(--forest)' : (act ? 'var(--cardinal)' : 'var(--muted)');
+        return `<div class="${cls}" onclick="tr.step=${i}; renderTr();"><div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:800;"><span style="color:${col};">${st.code} · ${st.title}</span><span style="color:${col};">${done ? '완료 ✓' : (act ? '진행' : '대기')}</span></div>${done ? `<div class="tr-flow-note">📌 ${st.note}</div>` : ''}</div>`;
+      }).join('');
+      const tbl = document.getElementById('tr-horner-tbl'), remEl = document.getElementById('tr-horner-rem');
+      if (testX === null || isNaN(testX)) {
+        tbl.innerHTML = `<tr><td style="color:#D5C8B3;">계수</td><td>${c.a}</td><td>${c.b}</td><td>${c.c}</td><td>${c.d}</td></tr><tr><td style="color:#D5C8B3;">결과</td><td>${c.a}</td><td>?</td><td>?</td><td>?</td></tr>`;
+        remEl.textContent = 'STEP 5에서 자동 검산'; remEl.style.color = '#FCD34D';
+      } else {
+        const r1 = c.a, r2 = r1 * testX + c.b, r3 = r2 * testX + c.c, rem = r3 * testX + c.d;
+        tbl.innerHTML = `<tr><td style="color:#93C5FD;">x=${testX.toFixed(2)}</td><td>${c.a}</td><td>${c.b}</td><td>${c.c}</td><td>${c.d}</td></tr><tr style="font-weight:800; color:#6EE7B7;"><td>합계</td><td>${r1}</td><td>${r2.toFixed(2)}</td><td>${r3.toFixed(2)}</td><td>${rem.toFixed(2)}</td></tr>`;
+        remEl.textContent = `✓ P(${testX.toFixed(2)}) ≈ 0`; remEl.style.color = '#6EE7B7';
+      }
+    }
+
+    function renderTr() {
+      const c = trSlots[tr.pIdx], geo = getUnifiedGeo(c), roots = findRoots(c);
+      const targetR = roots.reduce((best, v) => Math.abs(v - tr.r) < Math.abs(best - tr.r) ? v : best, roots[0]);
+      document.getElementById('tr-eq-box').textContent = polyStr(c);
+      document.getElementById('tr-step-badge').textContent = `STEP ${tr.step + 1} / 5`;
+      document.getElementById('tr-prev').disabled = tr.step === 0;
+      const nxt = document.getElementById('tr-next');
+      if (tr.step === 4 && tr.solved[4]) { nxt.disabled = false; nxt.className = 'btn btn-emerald'; nxt.textContent = '🎲 새 랜덤 문제로 도전 →'; }
+      else { nxt.disabled = !tr.solved[tr.step]; nxt.className = 'btn btn-primary'; nxt.textContent = tr.step === 4 ? '완료 대기' : '다음 단계로 →'; }
+
+      const q = document.getElementById('tr-quiz'), fb = document.getElementById('tr-fb');
+      const guides = [
+        '<strong>핵심 원리:</strong> 빠진 항도 자리값 <strong>0</strong>이 있어야 90° 회전 횟수가 유지됩니다.',
+        '<strong>핵심 원리:</strong> 기본 방향 [→ a, ↑ b, ← c, ↓ d]에서 음수는 반대 방향으로 후진합니다.',
+        '<strong>핵심 원리:</strong> O→L₁, F₂→L₂로 대칭이동할 때 동시에 닿는 조건에서 실근 m이 결정됩니다.',
+        '<strong>핵심 원리:</strong> 접는 선은 두 선분 OO′, F₂F₂′의 <strong>공통 수직이등분선</strong>입니다.',
+        '<strong>핵심 원리:</strong> 접는 선 파라미터 −m과 짝을 이루는 실근 m이 P(m) = 0을 만족하는지 오른쪽 조립제법 표의 합계(나머지)가 0인지로 확정합니다.'
+      ];
+      document.getElementById('tr-principle').innerHTML = guides[tr.step];
+
+      if (tr.step === 0) {
+        document.getElementById('tr-title').textContent = 'STEP 1. 계수 추출';
+        document.getElementById('tr-desc').textContent = '랜덤 방정식의 계수 (a, b, c, d)를 입력하세요.';
+        q.innerHTML = `<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px;"><input id="ti-a" class="num-input" type="number" placeholder="a"><input id="ti-b" class="num-input" type="number" placeholder="b"><input id="ti-c" class="num-input" type="number" placeholder="c"><input id="ti-d" class="num-input" type="number" placeholder="d"></div><button class="btn btn-primary" style="width:100%;" onclick="checkTr0()">확인</button>`;
+        fb.className = tr.solved[0] ? 'fb-box fb-ok' : 'fb-box fb-info';
+        fb.textContent = tr.solved[0] ? '정답!' : '내림차순 계수를 입력하세요.';
+      } else if (tr.step === 1) {
+        document.getElementById('tr-title').textContent = 'STEP 2. 릴의 도착점 T(x, y)';
+        document.getElementById('tr-desc').textContent = '이동 방향을 선택하고 도착점 T 좌표를 입력하세요.';
+        const dirRow = (i, coef, lbl) => `<div style="display:grid; grid-template-columns:112px 1fr; align-items:center; gap:8px; background:var(--sand-soft); padding:7px 10px; border-radius:9px; border:1px solid var(--border); margin-bottom:6px; font-size:13.5px; font-weight:700;"><span>${['a','b','c','d'][i]} = ${coef} <small>(${lbl})</small></span><select class="num-input" style="font-size:13.5px; text-align:left; padding:5px 8px;" onchange="tr.s2Dirs[${i}]=this.value"><option value="R" ${tr.s2Dirs[i]==='R'?'selected':''}>오른쪽 (+x)</option><option value="U" ${tr.s2Dirs[i]==='U'?'selected':''}>위쪽 (+y)</option><option value="L" ${tr.s2Dirs[i]==='L'?'selected':''}>왼쪽 (−x)</option><option value="D" ${tr.s2Dirs[i]==='D'?'selected':''}>아래쪽 (−y)</option><option value="Z" ${tr.s2Dirs[i]==='Z'?'selected':''}>제자리 회전 (0)</option></select></div>`;
+        q.innerHTML = `${dirRow(0,c.a,'→')}${dirRow(1,c.b,'↑')}${dirRow(2,c.c,'←')}${dirRow(3,c.d,'↓')}<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0;"><input id="ti-tx" class="num-input" type="number" placeholder="T의 x"><input id="ti-ty" class="num-input" type="number" placeholder="T의 y"></div><button class="btn btn-primary" style="width:100%;" onclick="checkTr1()">확인</button>`;
+        fb.className = tr.solved[1] ? 'fb-box fb-ok' : 'fb-box fb-info';
+        fb.textContent = tr.solved[1] ? `정답! T(${geo.T.x}, ${geo.T.y})` : '방향과 좌표를 입력하세요.';
+      } else if (tr.step === 2) {
+        document.getElementById('tr-title').textContent = 'STEP 3. 목표 직선 L₁, L₂ 배치';
+        document.getElementById('tr-desc').innerHTML = `F₂ = −T = (${geo.F2.x}, ${geo.F2.y})<br><span style="font-size:13.5px; color:var(--charcoal);">• <strong>F₂를 구하는 원리:</strong> 릴의 도착점 <span class="math-expr">T(a−c, b−d)</span>를 원점에 대칭이동하면 <span class="math-expr">F₂ = −T = (c−a, d−b)</span>가 되어 분수 없는 정수 좌표로 선대칭 식을 세울 수 있습니다.<br>• <strong>기준선 L₁, L₂를 구하는 원리:</strong> 실근 m에 대응하는 접는 선 파라미터 −m을 둔 직선 <span class="math-expr">ℓ: x + (−m)y = k</span>에 대해 <span class="math-expr">O(0,0)</span>의 대칭점 <span class="math-expr">O′</span>의 <span class="math-expr">x</span>좌표가 <span class="math-expr">−2a</span>가 되도록 <span class="math-expr">L₁: x = −2a</span>를 두고, <span class="math-expr">F₂</span>의 대칭점 <span class="math-expr">F₂′</span>가 닿는 가로 기준선으로 <span class="math-expr">L₂: y = −(b+d)</span>를 잡습니다.</span>`;
+        q.innerHTML = `<button class="choice-btn" onclick="checkTr2(true)">1) L₁: x = ${geo.k1} (세로선), L₂: y = ${geo.k2} (가로선)</button><button class="choice-btn" onclick="checkTr2(false)">2) L₁: y = ${geo.k1} (가로선), L₂: x = ${geo.k2} (세로선)</button>`;
+        fb.className = tr.solved[2] ? 'fb-box fb-ok' : 'fb-box fb-info';
+        fb.textContent = tr.solved[2] ? '정답!' : '목표선을 선택하세요.';
+      } else if (tr.step === 3) {
+        document.getElementById('tr-title').textContent = 'STEP 4. 동시 접기 선 탐색';
+        document.getElementById('tr-desc').textContent = `모든 실근(${roots.length}개)을 찾고 원리 퀴즈에 답하세요.`;
+        q.innerHTML = `<input type="range" min="-3.5" max="3.5" step="0.01" value="${tr.r}" oninput="tr.r=parseFloat(this.value); checkTr3(); drawUnifiedCanvas(document.getElementById('trCanvas'), trSlots[tr.pIdx], tr.r, {showLill:true,showLines:true,showFold:true});" /><button class="btn btn-emerald" style="width:100%; margin-top:8px;" onclick="snapTrNextRoot()">✨ 다음 미발견 실근 정렬</button><button class="choice-btn" style="margin-top:10px; ${tr.s4ConceptChoice===0?'border-color:var(--forest);background:var(--forest-soft);':''}" onclick="tr.s4ConceptChoice=0; checkTr3(); renderTr();">1) 선분 OO′의 수직이등분선이다.</button><button class="choice-btn" style="${tr.s4ConceptChoice===1?'border-color:var(--cardinal);background:var(--cardinal-soft);':''}" onclick="tr.s4ConceptChoice=1; checkTr3(); renderTr();">2) L₁과 L₂와 항상 평행하다.</button>`;
+        checkTr3();
+      } else {
+        document.getElementById('tr-title').textContent = 'STEP 5. 실근 역산 및 검산';
+        document.getElementById('tr-desc').innerHTML = `
+          모든 실근(${roots.length}개)을 입력해 검증하세요.<br>
+          <div style="margin-top:8px; padding:11px 13px; background:var(--sand-soft); border:1px solid var(--sand); border-radius:10px; font-size:13.5px; color:var(--charcoal); line-height:1.7;">
+            <strong>📘 고1 눈높이 설명: 그래프와 실근 m은 어떻게 연결될까?</strong><br>
+            <strong>① 그래프 먼저 읽기:</strong> 오른쪽 좌표평면에서 <strong>빨간/초록 직선</strong>은 접는 선, <strong>파란 점선(L₁)</strong>과 <strong>보라 점선(L₂)</strong>은 O와 F₂가 닿아야 할 기준선입니다. 초록 점 <strong>Q</strong>는 접기 상태를 눈으로 짚어보는 <strong>보조 표시 점</strong>일 뿐, 정답 계산은 <strong>m</strong>을 식에 넣어 확인합니다.<br>
+            <strong>② 왜 m이 방정식의 해가 될까?</strong> O→L₁, F₂→L₂ 두 대칭 조건을 접는 선 파라미터 <span class="math-expr">−m</span>으로 정리하면 <span class="math-expr">P(m) = am³ + bm² + cm + d = 0</span>이 나옵니다. 따라서 접기가 맞는 순간의 <strong>실근 m</strong>(기울기 파라미터 기준으로는 <span class="math-expr">−m</span>)이 방정식의 해가 됩니다.<br>
+            <strong>③ 다중 실근 확인(예시):</strong> <span class="math-expr">x³ + 4x² + x − 6 = 0</span>처럼 실근이 여러 개일 때는 한 점만 보고 끝내지 않고 <span class="math-expr">m = −3, −2, 1</span>을 각각 확인해 검증 현황을 채웁니다.<br>
+            <strong>④ 조립제법(나머지 0) 검산 순서:</strong><br>
+            &nbsp;&nbsp;(1) 맨 앞 계수 <span class="math-expr">a</span>를 그대로 내립니다: <span class="math-expr">r₁ = a</span><br>
+            &nbsp;&nbsp;(2) 후보 <span class="math-expr">m</span>을 곱해 <span class="math-expr">b</span>와 더합니다: <span class="math-expr">r₂ = r₁·m + b</span><br>
+            &nbsp;&nbsp;(3) 다시 <span class="math-expr">m</span>을 곱해 <span class="math-expr">c</span>와 더합니다: <span class="math-expr">r₃ = r₂·m + c</span><br>
+            &nbsp;&nbsp;(4) 한 번 더 <span class="math-expr">m</span>을 곱해 <span class="math-expr">d</span>와 더한 마지막 값이 나머지 <span class="math-expr">R = r₃·m + d = P(m)</span>입니다.<br>
+            &nbsp;&nbsp;(5) 오른쪽 아래 표의 <strong>합계(나머지)가 0</strong>이면 <span class="math-expr">m</span>은 진짜 실근입니다.
+          </div>`;
+        q.innerHTML = `<div style="display:flex; gap:6px;"><input id="ti-root" class="num-input" type="number" step="0.01" placeholder="실근 m 입력" /><button class="btn btn-emerald" onclick="checkTr4()">검증</button></div>`;
+        fb.className = tr.solved[4] ? 'fb-box fb-ok' : 'fb-box fb-info';
+        fb.textContent = `검증 현황: ${tr.verifiedRoots.length} / ${roots.length}`;
+      }
+      drawUnifiedCanvas(document.getElementById('trCanvas'), c, tr.r, { showLill: tr.step >= 1, showLines: tr.step >= 2, showFold: tr.step >= 3, showQ: tr.step === 4 });
+      renderTrFlowAndHorner(tr.step === 4 && tr.verifiedRoots.length ? tr.verifiedRoots[tr.verifiedRoots.length - 1] : null);
+    }
+
+    function checkTr0() { const c = trSlots[tr.pIdx]; if (Number(document.getElementById('ti-a').value)===c.a && Number(document.getElementById('ti-b').value)===c.b && Number(document.getElementById('ti-c').value)===c.c && Number(document.getElementById('ti-d').value)===c.d) { tr.solved[0]=true; renderTr(); } }
+    function checkTr1() { const c = trSlots[tr.pIdx], exp = trExpDirs(c), T = getUnifiedGeo(c).T; if (exp.every((d,i)=>tr.s2Dirs[i]===d) && Number(document.getElementById('ti-tx').value)===T.x && Number(document.getElementById('ti-ty').value)===T.y) { tr.solved[1]=true; renderTr(); } }
+    function checkTr2(ok) { if (ok) { tr.solved[2]=true; renderTr(); } }
+    function snapTrNextRoot() { const roots = findRoots(trSlots[tr.pIdx]); const unfound = roots.filter(r => !tr.foundRoots.some(v => Math.abs(v - r) < 0.05)); tr.r = unfound.length ? unfound[0] : roots[0]; checkTr3(); renderTr(); }
+    function checkTr3() {
+      const roots = findRoots(trSlots[tr.pIdx]);
+      const hit = roots.find(r => Math.abs(r - tr.r) < 0.05);
+      if (hit !== undefined && !tr.foundRoots.some(v => Math.abs(v - hit) < 0.05)) { tr.foundRoots.push(hit); tr.foundRoots.sort((x,y)=>x-y); }
+      const fb = document.getElementById('tr-fb');
+      if (roots.length > 0 && tr.foundRoots.length === roots.length && tr.s4ConceptChoice === 0) {
+        tr.solved[3] = true; document.getElementById('tr-next').disabled = false;
+        fb.className = 'fb-box fb-ok'; fb.textContent = `완료! 모든 실근(${tr.foundRoots.map(v=>v.toFixed(2)).join(', ')}) 발견.`;
+      } else {
+        fb.className = 'fb-box fb-info'; fb.textContent = `실근 ${tr.foundRoots.length}/${roots.length} 발견 · 원리 퀴즈 1번 선택.`;
+      }
+    }
+    function checkTr4() {
+      const c = trSlots[tr.pIdx], roots = findRoots(c), val = parseFloat(document.getElementById('ti-root').value);
+      const hit = roots.find(r => Math.abs(val - r) < 0.08);
+      if (hit !== undefined && !tr.verifiedRoots.some(v => Math.abs(v - hit) < 0.08)) { tr.verifiedRoots.push(hit); tr.verifiedRoots.sort((x,y)=>x-y); }
+      if (roots.length > 0 && tr.verifiedRoots.length === roots.length) {
+        tr.solved[4] = true; stamps.trainer = true;
+        const label = `랜덤-${tr.pIdx+1} (${tr.verifiedRoots.map(v=>v.toFixed(2)).join(', ')})`;
+        if (!trLogs.includes(label)) trLogs.push(label);
+        updateStampBadge(); updateLogSummary();
+      }
+      renderTr();
+    }
+
+    /* ⑤ 랜덤 확인 평가 */
+    const dials = [0, 0, 0];
+    let quizAns = [2, 1, 2];
+
+    function generateRandomQuiz() {
+      const c1 = pickRandomCubic('1root');
+      const r1 = findRoots(c1)[0];
+      const d1 = Math.max(0, Math.min(9, Math.floor(Math.abs(r1) * 10) % 10));
+
+      const c2 = pickRandomCubic('3roots');
+      const n2 = findRoots(c2).length;
+
+      const c3 = pickRandomCubic('mixed');
+      const n3 = findRoots(c3).length;
+
+      quizAns = [d1, n2, n3];
+      dials[0] = 0; dials[1] = 0; dials[2] = 0;
+      [0,1,2].forEach(i => document.getElementById(`d${i}`).textContent = '0');
+      document.getElementById('vault-card').classList.remove('unlocked');
+      document.getElementById('vault-msg').style.color = '#E2DCD2';
+      document.getElementById('vault-msg').textContent = '새 랜덤 문제가 생성되었습니다. 3문항을 풀어 다이얼을 맞추세요.';
+
+      document.getElementById('quiz-clues').innerHTML = `
+        <div class="card"><span class="pill pill-cardinal">랜덤 문항 1</span><p style="font-size:16px;font-weight:700;margin:10px 0 0;"><span class="math-expr">${polyStr(c1)}</span>의 양의 실근 x ≈ ${Math.abs(r1).toFixed(2)}에서, 소수점 첫째 자리 숫자는?</p></div>
+        <div class="card"><span class="pill pill-sand">랜덤 문항 2</span><p style="font-size:16px;font-weight:700;margin:10px 0 0;"><span class="math-expr">${polyStr(c2)}</span>의 서로 다른 실근의 개수는?</p></div>
+        <div class="card"><span class="pill" style="background:var(--forest-soft);color:var(--forest);">랜덤 문항 3</span><p style="font-size:16px;font-weight:700;margin:10px 0 0;"><span class="math-expr">${polyStr(c3)}</span>의 서로 다른 실근의 개수는?</p></div>
+      `;
+    }
+
+    function stepDial(i, d) { dials[i] = (dials[i] + d + 10) % 10; document.getElementById(`d${i}`).textContent = dials[i]; }
+    function checkVault() {
+      const okCnt = quizAns.filter((v, i) => v === dials[i]).length;
+      const msg = document.getElementById('vault-msg');
+      if (okCnt === 3) {
+        stamps.quiz = true; updateStampBadge(); updateLogSummary();
+        document.getElementById('vault-card').classList.add('unlocked');
+        msg.style.color = '#6EE7B7'; msg.textContent = '🎉 정답입니다! 랜덤 확인 평가를 통과했습니다.';
+      } else {
+        msg.style.color = '#FCA5A5'; msg.textContent = `불일치 (${okCnt}/3 자리 일치). 문항을 다시 확인해 주세요.`;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (activeSec === 'principle') drawPrinciple();
+      if (activeSec === 'lab') drawLab();
+      if (activeSec === 'trainer') renderTr();
+    });
+
+    window.onload = function () {
+      setTrackMode('basic');
+      generateRandomLabEq('3roots');
+      generateRandomQuiz();
+      switchSec('history');
+    };
+  </script>
+</body>
+</html>

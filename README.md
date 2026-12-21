@@ -85,6 +85,7 @@ d:\동아리 탐구보고서/
 
 중근의 중복도와 서로 다른 접기선의 수를 구분하도록 교정했습니다. 이중근과 단순근이면 2개, 삼중근만 있으면 1개입니다.
 
+- [종이접기 삼차방정식 체험 웹앱](https://modulo0005-max.github.io/math-inquiry-workbook/origami-20261222/)
 - [학생용 체험지와 접기 도안](https://modulo0005-max.github.io/math-inquiry-workbook/origami-20261222/student.html)
 - [교사용 해설과 50분 운영안](https://modulo0005-max.github.io/math-inquiry-workbook/origami-20261222/teacher.html)
 
