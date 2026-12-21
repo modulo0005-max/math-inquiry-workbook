@@ -1058,7 +1058,7 @@
       document.getElementById('vault-msg').textContent = '새 랜덤 문제가 생성되었습니다. 3문항을 풀어 다이얼을 맞추세요.';
 
       document.getElementById('quiz-clues').innerHTML = `
-        <div class="card"><span class="pill pill-cardinal">랜덤 문항 1</span><p style="font-size:16px;font-weight:700;margin:10px 0 0;"><span class="math-expr">${polyStr(c1)}</span>의 양의 실근 x ≈ ${Math.abs(r1).toFixed(2)}에서, 소수점 첫째 자리 숫자는?</p></div>
+        <div class="card"><span class="pill pill-cardinal">랜덤 문항 1</span><p style="font-size:16px;font-weight:700;margin:10px 0 0;"><span class="math-expr">${polyStr(c1)}</span>의 실근의 절댓값 |x| ≈ ${Math.abs(r1).toFixed(2)}에서, 소수점 첫째 자리 숫자는?</p></div>
         <div class="card"><span class="pill pill-sand">랜덤 문항 2</span><p style="font-size:16px;font-weight:700;margin:10px 0 0;"><span class="math-expr">${polyStr(c2)}</span>의 서로 다른 실근의 개수는?</p></div>
         <div class="card"><span class="pill" style="background:var(--forest-soft);color:var(--forest);">랜덤 문항 3</span><p style="font-size:16px;font-weight:700;margin:10px 0 0;"><span class="math-expr">${polyStr(c3)}</span>의 서로 다른 실근의 개수는?</p></div>
       `;
